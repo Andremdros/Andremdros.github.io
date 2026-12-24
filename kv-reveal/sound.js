@@ -124,10 +124,14 @@ const level = (v, s = 0.12) => { const g = I.master.gain, t = C.currentTime; g.c
 export const isOn = () => on
 export const ready = () => Boolean(C)
 export const tune = (pack) => { name = pack }
-// Browsers allow sound only after a touch or a key, and so does this shop.
-const wake = () => { if (!on) return; if (!C) { const A = window.AudioContext ?? window.webkitAudioContext; if (!A) return; C = new A(); I = instrument(C, name); I.master.gain.value = 0.9 } if (C.state === 'suspended' && !document.hidden) C.resume() }
-for (const e of ['pointerdown', 'pointerup', 'keydown']) addEventListener(e, wake, true)
-document.addEventListener('visibilitychange', () => { if (document.hidden) C?.suspend() })
-export const mute = (off) => { on = !off; localStorage.setItem(KEY, JSON.stringify(on)); if (on) { wake(); if (C) level(0.9) } else if (C) level(0) }
-export const play = (id, ...a) => { if (on && C?.state === 'running') I[id](...a) }
+// Browsers allow sound only after a touch or a key, and so does this shop. Safari counts a tap, never a drag.
+// An iPhone on silent mutes a page that does not say it plays media. After a call or a locked screen the state is 'interrupted', not 'suspended'.
+const media = (v) => { try { if (navigator.audioSession) navigator.audioSession.type = v } catch {} }
+export const tapFirst = () => on && Boolean(navigator.audioSession) && matchMedia('(pointer:coarse)').matches && C?.state !== 'running'
+const wake = () => { if (!on) return; if (!C) { const A = window.AudioContext ?? window.webkitAudioContext; if (!A) return; media('playback'); C = new A(); I = instrument(C, name); I.master.gain.value = 0.9 } if (C.state !== 'running' && !document.hidden) C.resume().catch(() => {}) }
+for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, wake, true)
+document.addEventListener('visibilitychange', () => { if (document.hidden) C?.suspend(); else if (C) wake() })
+export const mute = (off) => { on = !off; localStorage.setItem(KEY, JSON.stringify(on)); media(on ? 'playback' : 'auto'); if (on) { wake(); if (C) level(0.9) } else if (C) level(0) }
+// The sound of the very tap that wakes the audio comes a moment later instead of getting lost.
+export const play = (id, ...a) => { if (!on || !C) return; if (C.state === 'running') return I[id](...a); if (id === 'tear' || !navigator.userActivation?.isActive) return; const t = performance.now(); C.resume().then(() => { if (on && performance.now() - t < 300) I[id](...a) }, () => {}) }
 export const buzz = (p) => { if (on && !matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate?.(p) }

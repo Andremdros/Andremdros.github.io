@@ -1,7 +1,8 @@
 import './touch.js'
 const { away, pack } = await import('./order.js'); if (away) { location.replace(away); await new Promise(() => {}) }
 const { setup, set, ui } = await import('./shelf.js'), q = new URLSearchParams(location.search); setup()
-export const fall = (i = 0) => { const u = new URLSearchParams(q); u.set('from', i); location.replace(`lite.html?${u}`) }
+// A pack that nobody tore yet stays closed in the scene without 3D.
+export const fall = (i = window.asked ? 0 : undefined) => { const u = new URLSearchParams(q); if (i === undefined) u.delete('from'); else u.set('from', i); location.replace(`lite.html?${u}`) }
 window.fall = fall
 const gl = () => { try { const g = document.createElement('canvas').getContext('webgl2'), x = g?.getExtension('WEBGL_debug_renderer_info'), name = g ? g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) : ''; g?.getExtension('WEBGL_lose_context')?.loseContext(); return Boolean(g) && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name) } catch { return false } }
 if (!gl()) fall(); else {

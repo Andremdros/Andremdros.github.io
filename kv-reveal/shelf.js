@@ -2,7 +2,7 @@
 import { cents } from '/account.js'
 import { PACKS } from '/packs.js'
 import { balance, canSell, cards, exit, pack, qty, sale, trial } from './order.js'
-import { isOn, mute, play, tune } from './sound.js'
+import { isOn, mute, play, tapFirst, tune } from './sound.js'
 import { GRADE } from './grade.js'
 const $ = (s) => document.querySelector(s), make = (tag, cls = '', html = '') => Object.assign(document.createElement(tag), { className: cls, innerHTML: html })
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -15,7 +15,10 @@ export const setup = () => {
   document.title = 'Abrir pacote'; document.documentElement.classList.toggle('trial', trial); $('h1').textContent = `Abrir ${N > 1 ? `${N} pacotes` : 'pacote'} ${NAME}`; tune(pack)
   const p = []; for (let i = 0; i <= 14; i++) p.push(`calc(100% - ${i % 2 ? 0 : 7}px) ${i / 14 * 100}%`); for (let i = 14; i >= 0; i--) p.push(`${i % 2 ? 0 : 7}px ${i / 14 * 100}%`); document.documentElement.style.setProperty('--saw', `polygon(${p.join(',')})`)
   const voice = () => { ui.sound.setAttribute('aria-pressed', isOn()); ui.sound.innerHTML = `Som<span> ${isOn() ? 'ligado' : 'desligado'}</span>` }; ui.sound.onclick = () => { mute(isOn()); voice(); play('tap') }; voice(); ui.leave.onclick = exit
-  ui.hint.textContent = calm ? '' : 'Arraste para rasgar'; ui.open.classList.add('act'); ui.open.textContent = N > 1 ? `Abrir os ${N}` : 'Abrir'
+  // Where only a tap lets the sound out, the pack asks for the tap first. Who drags at once still opens it, in silence.
+  const root = document.documentElement, pull = () => { ui.hint.textContent = calm ? '' : 'Arraste para rasgar' }; pull()
+  if (!calm && tapFirst()) { ui.hint.textContent = 'Toque no pacote'; root.dataset.tap = ''; addEventListener('click', (e) => { delete root.dataset.tap; pull(); if (!e.target.closest('button,a')) play('keep') }, { once: true }) }
+  ui.open.classList.add('act'); ui.open.textContent = N > 1 ? `Abrir os ${N}` : 'Abrir'
 }
 // Buttons at the bottom. `key` names a state, so a scene can ask for it on every frame.
 let shown = ''

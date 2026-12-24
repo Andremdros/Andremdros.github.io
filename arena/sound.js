@@ -6,11 +6,12 @@ const wake = () => {
   // Before the first touch the browser would refuse the sound and complain about it.
   if (!on || document.hidden || navigator.userActivation?.hasBeenActive === false) return null
   if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch {}
     try { ctx = new AudioContext() } catch { return null }
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 16; lim.attack.value = .002; out = ctx.createGain(); out.gain.value = .8; out.connect(lim).connect(ctx.destination)
     noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
   }
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {}); return ctx
+  if (ctx.state !== 'running') ctx.resume().catch(() => {}); return ctx
 }
 const env = (t, peak, a, len) => { const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + len); g.connect(out); return g }
 const tone = (t, from, to, peak, len, a = .006, type = 'sine') => { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(jit(from), t); o.frequency.exponentialRampToValueAtTime(to, t + len); o.connect(env(t, peak, a, len)); o.start(t); o.stop(t + len + .02) }
