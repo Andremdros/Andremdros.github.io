@@ -20,7 +20,7 @@ h1{font-size:2.5312rem}h2{font-size:1.8563rem}
 .link{display:inline-flex;align-items:center;min-height:3rem;min-width:3rem;font-weight:600;text-align:left;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 :focus{outline:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}
-.act:focus-visible{clip-path:none}
+html:not([data-touch]) .act:focus-visible{clip-path:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;z-index:90;left:var(--m);top:.5rem;padding:.75rem 1rem;background:var(--ink);color:var(--paper);clip-path:inset(50%)}.skip:focus{clip-path:none}
 .stand{position:relative;isolation:isolate;display:block;aspect-ratio:63/88}

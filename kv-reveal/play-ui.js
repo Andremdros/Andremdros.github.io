@@ -1,3 +1,4 @@
+import './touch.js'
 const { away, pack } = await import('./order.js'); if (away) { location.replace(away); await new Promise(() => {}) }
 const { setup, set, ui } = await import('./shelf.js'), q = new URLSearchParams(location.search); setup()
 export const fall = (i = 0) => { const u = new URLSearchParams(q); u.set('from', i); location.replace(`lite.html?${u}`) }

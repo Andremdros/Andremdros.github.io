@@ -1,0 +1,5 @@
+// The black outline shows where the keyboard is. Safari also draws it after a finger, whenever the page itself moves the focus (to the pack, the card, a sheet), so it is only for who moves with Tab or the arrows.
+const h = document.documentElement, by = (touch) => h.toggleAttribute('data-touch', touch)
+const css = document.createElement('style'); css.textContent = `html[data-touch] :focus-visible:not(input),html[data-touch] label:has(:focus-visible),html[data-touch] .got:focus-visible img,html[data-touch] .tile:not(.on):focus-visible i{outline:0!important;box-shadow:none!important}html[data-touch] .got:focus-visible img{box-shadow:0 14px 26px -8px rgb(16 19 20/.5)!important}html[data-touch] .ring:focus-visible::after{content:none!important}`
+document.head.append(css); by(matchMedia('(pointer:coarse)').matches)
+addEventListener('pointerdown', () => by(true), true); addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key.startsWith('Arrow') && !e.target.matches?.('input,textarea')) by(false) }, true)

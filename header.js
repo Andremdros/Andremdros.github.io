@@ -1,4 +1,5 @@
 import { me, own, cents } from '/account.js'
+import '/kv-reveal/touch.js'
 export const LOGO = '<svg class="brand-mark" viewBox="0 0 32 40" aria-hidden="true"><path d="M3 15l4.330 3.200L11.670 15 16 18.200 20.330 15l4.340 3.200L29 15v22l-4.330 3-4.340-3L16 40l-4.330-3-4.340 3L3 37z"/><path d="M3 3l4.330-3 4.340 3L16 0l4.330 3 4.340-3L29 3v8.500l-4.330 3.200-4.340-3.200L16 14.700l-4.330-3.200-4.340 3.200L3 11.500z" transform="rotate(7 29 12)"/></svg>'
 const tab = document.createElement('link'); tab.rel = 'icon'; tab.type = 'image/svg+xml'; tab.href = '/public/logo.svg'; document.head.append(tab)
 // Signed out, the site begins at the page that presents it. Signed in, it begins at the packs.
