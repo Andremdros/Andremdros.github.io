@@ -1,0 +1,33 @@
+/* The opening without 3D: flat pictures, light, and paper that tears. --a and --z are the two colours of the pack, or of the card on stage. */
+body{background:#17191a}
+.stage{position:absolute;inset:0;overflow:hidden;isolation:isolate;--ch:min(calc(100dvh - 226px - var(--try,0px) - var(--t) - var(--b)),calc((100vw - 76px)*1.375));--cy:calc(56px + var(--t) + var(--ch)/2 + (100dvh - 226px - var(--try,0px) - var(--t) - var(--b) - var(--ch))/2)}
+.stage>*{position:absolute}.stage .plate{pointer-events:none;transition:none}
+.pack{z-index:6;will-change:transform,clip-path}.room{filter:brightness(.62)}
+.foil{inset:-2%;opacity:0;background:var(--deep) center/cover;will-change:transform,opacity}.foil::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,var(--z),#0000 60%,var(--z));mix-blend-mode:color;opacity:.75}
+.world{inset:0;visibility:hidden;overflow:hidden;background:radial-gradient(circle at 50% var(--cy),var(--a),var(--z) 46%,color-mix(in srgb,var(--z),#000 72%) 100%)}
+.world .rays{position:absolute;left:50%;top:var(--cy);width:240vmax;height:240vmax;margin:-120vmax;background:repeating-conic-gradient(#fff0 0 7deg,#ffffff3d 9deg 11deg,#fff0 14deg 21deg);mask:radial-gradient(closest-side,#000 8%,#0000 62%);-webkit-mask:radial-gradient(closest-side,#000 8%,#0000 62%)}
+.world .sun{position:absolute;left:50%;top:var(--cy);width:150vmin;height:150vmin;margin:-75vmin;background:radial-gradient(closest-side,#fff,#fff8 18%,#fff0)}
+.bits{left:50%;top:var(--cy);z-index:4}.bits i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:var(--a)}
+.k0 i{border-radius:0 90% 0 90%;height:9px}.k1 i{width:5px;height:5px;border-radius:50%}.k2 i{border-radius:50% 50% 50% 0;width:8px;height:8px;box-shadow:0 0 9px var(--a)}.k3 i{clip-path:polygon(50% 0,100% 100%,18% 74%);width:18px;height:22px}.k4 i{border-radius:50%;background:none;border:1.5px solid var(--a)}.k5 i{clip-path:polygon(0 0,45% 0,100% 50%,45% 100%,0 100%,55% 50%)}.k6 i{border-radius:50%;box-shadow:inset 0 0 0 3px #fff9}
+.card{left:50%;top:var(--cy);z-index:3;width:calc(var(--ch)/1.375);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--ch)/-2.75);perspective:1500px;visibility:hidden}
+.turner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.turner .back,.front{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4.6%/3.3%;box-shadow:0 18px 44px #0009}
+.front{transform:rotateY(180deg);overflow:hidden}.front img{display:block;width:100%;height:100%}
+.shine{position:absolute;inset:0;background:linear-gradient(112deg,#fff0 40%,#ffffffb0 50%,#fff0 60%) 130% 0/260% 100% no-repeat;mix-blend-mode:soft-light}
+.glow{position:absolute;inset:-34%;opacity:0;background:radial-gradient(closest-side,#fff,var(--a) 42%,#0000)}
+.slit{left:50%;z-index:7;height:5px;opacity:0;background:#fff;box-shadow:0 0 26px 9px var(--a);transform-origin:0 50%}
+@media (min-aspect-ratio:8/10){.stage{--ch:min(calc(100dvh - 190px),44vw);--cy:52dvh}}
+@media (min-aspect-ratio:8/10) and (max-height:500px){.stage{--ch:calc(100dvh - 76px);--cy:calc(50dvh + 20px)}}
+/* The official render of the Pokémon, shown as it is. */
+.mon{position:absolute;z-index:2;left:-9%;top:4%;width:118%;height:62%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 22px 20px #000a);will-change:transform,opacity}.mon.still{left:18%;top:-29%;width:64%;height:30%}
+/* Each special rarity: the material of the wall, the light behind it, and the finish of the card. */
+[data-grade=ultra] .world{background:radial-gradient(circle at 50% var(--cy),#fff,var(--z) 58%,color-mix(in srgb,var(--z),#000 60%) 100%)}[data-grade=ultra] .rays{background:repeating-conic-gradient(#fff0 0 5deg,#fffc 6deg 6.6deg,#fff0 8deg 15deg)}
+[data-grade=ilustra] .rays{display:none}[data-grade=ilustra] .sun{width:230vmin;height:230vmin;margin:-115vmin}
+[data-grade=ataque] .rays{background:repeating-conic-gradient(#fff0 0 9deg,#fff9 9.2deg 13deg,#0004 13.2deg 18deg)}[data-grade=ataque] .foil::after{background:var(--z);opacity:1}
+[data-grade=especial] .world{background:radial-gradient(circle at 50% var(--cy),#fffc,#fff0 40%),conic-gradient(from 20deg at 50% var(--cy),#ff5fa8,#ffb23e,#d9f25a,#2fd8a0,#36a8ff,#8f62ff,#ff5fa8)}[data-grade=especial] .foil::after{background:linear-gradient(120deg,#ff4f9a,#ffb23e 20%,#5fe08a 40%,#2fb4ff 60%,#9a5cff 80%,#ff4f9a);opacity:.95}
+[data-grade=ouro] .foil::after{background:#c98a12;opacity:1}[data-grade=ouro] .world{background:radial-gradient(circle at 50% var(--cy),#fff3c4,#e0a02a 34%,#8a5206 68%,#2e1a00 100%)}[data-grade=ouro] .bits i{background:linear-gradient(120deg,#fff2b8,#c98a12)}
+[data-grade=ouro] .front{box-shadow:0 18px 44px #0009,0 0 60px 6px #ffc94a88}
+[data-grade=ouro] .front::after{content:'';position:absolute;inset:0 -100%;background:linear-gradient(112deg,#3d2300,#a8690c 9%,#fff6d2 14%,#b87a14 20%,#5a3400 29%,#d79a2a 38%,#fffbe6 43%,#c08218 48%,#3d2300) calc(var(--mx,0)*340px) 0/50% 100%;mix-blend-mode:hard-light;opacity:.42;animation:metal 5.5s ease-in-out infinite alternate}@keyframes metal{from{transform:translateX(-26%)}to{transform:translateX(26%)}}
+@media (prefers-reduced-motion:reduce){[data-grade=ouro] .front::after{animation:none;transform:translateX(9%)}}
+/* The words at the bottom stay readable over a bright world. */
+.stage[data-grade]:not([data-grade=''])::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(#0000 54%,#0a0b0cb0 80%,#0a0b0cd9);pointer-events:none}

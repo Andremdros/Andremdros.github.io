@@ -1,0 +1,79 @@
+{
+ "sv08.5-161": {
+  "name": "Umbreon ex",
+  "type": "Sombrio",
+  "rarity": "Ilustração Rara Especial",
+  "set": "Evoluções Prismáticas",
+  "of": 131
+ },
+ "swsh7-215": {
+  "name": "Umbreon VMAX",
+  "type": "Sombrio",
+  "rarity": "Rara Secreta",
+  "set": "Céus em Evolução",
+  "of": 203
+ },
+ "bw8-136": {
+  "name": "Charizard",
+  "type": "Fogo",
+  "rarity": "Rara Secreta",
+  "set": "Tempestade de Plasma",
+  "of": 135
+ },
+ "swsh7-218": {
+  "name": "Rayquaza VMAX",
+  "type": "Dragão",
+  "rarity": "Rara Secreta",
+  "set": "Céus em Evolução",
+  "of": 203
+ },
+ "swsh8-271": {
+  "name": "Gengar VMAX",
+  "type": "Sombrio",
+  "rarity": "Rara Secreta",
+  "set": "Golpe Fusão",
+  "of": 264
+ },
+ "bw8-137": {
+  "name": "Blastoise",
+  "type": "Água",
+  "rarity": "Rara Secreta",
+  "set": "Tempestade de Plasma",
+  "of": 135
+ },
+ "bw6-128": {
+  "name": "Rayquaza",
+  "type": "Dragão",
+  "rarity": "Rara Secreta",
+  "set": "Dragões Enaltecidos",
+  "of": 124
+ },
+ "sv10-231": {
+  "name": "Mewtwo ex da Equipe Rocket",
+  "type": "Psíquico",
+  "rarity": "Ilustração Rara Especial",
+  "set": "Rivais Predestinados",
+  "of": 182
+ },
+ "sv10.5w-172": {
+  "name": "Victini",
+  "type": "Fogo",
+  "rarity": "Rara Preto e Branco",
+  "set": "Fogo Branco",
+  "of": 86
+ },
+ "sv10.5w-173": {
+  "name": "Reshiram ex",
+  "type": "Fogo",
+  "rarity": "Rara Preto e Branco",
+  "set": "Fogo Branco",
+  "of": 86
+ },
+ "xy4-122": {
+  "name": "Dialga EX",
+  "type": "Metal",
+  "rarity": "Rara Secreta",
+  "set": "Força Fantasma",
+  "of": 119
+ }
+}

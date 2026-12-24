@@ -1,0 +1,90 @@
+{
+ "me06-138": {
+  "file": "/public/mons/render/rayquaza-mega.webp",
+  "name": "Mega Rayquaza",
+  "w": 484,
+  "h": 441
+ },
+ "me06-141": {
+  "file": "/public/mons/render/rayquaza-mega.webp",
+  "name": "Mega Rayquaza",
+  "w": 484,
+  "h": 441
+ },
+ "me02.5-284": {
+  "file": "/public/mons/render/gengar-mega.webp",
+  "name": "Mega Gengar",
+  "w": 446,
+  "h": 477
+ },
+ "me02-125": {
+  "file": "/public/mons/render/charizard-mega-x.webp",
+  "name": "Mega Charizard X",
+  "w": 498,
+  "h": 424
+ },
+ "me02-130": {
+  "file": "/public/mons/render/charizard-mega-x.webp",
+  "name": "Mega Charizard X",
+  "w": 498,
+  "h": 424
+ },
+ "me01-179": {
+  "file": "/public/mons/render/lucario-mega.webp",
+  "name": "Mega Lucario",
+  "w": 369,
+  "h": 495
+ },
+ "me01-188": {
+  "file": "/public/mons/render/lucario-mega.webp",
+  "name": "Mega Lucario",
+  "w": 369,
+  "h": 495
+ },
+ "me04-116": {
+  "file": "/public/mons/render/greninja-mega.webp",
+  "name": "Mega Greninja",
+  "w": 496,
+  "h": 481,
+  "model": "/public/mons/live/greninja-mega.mon",
+  "by": [
+   "Mariokart07",
+   "https://sketchfab.com/3d-models/mega-greninja-za-b3b6268f8c944fb59b94bafb2c0f7072"
+  ]
+ },
+ "me04-122": {
+  "file": "/public/mons/render/greninja-mega.webp",
+  "name": "Mega Greninja",
+  "w": 496,
+  "h": 481,
+  "model": "/public/mons/live/greninja-mega.mon",
+  "by": [
+   "Mariokart07",
+   "https://sketchfab.com/3d-models/mega-greninja-za-b3b6268f8c944fb59b94bafb2c0f7072"
+  ]
+ },
+ "me05-116": {
+  "file": "/public/mons/render/darkrai-mega.webp",
+  "name": "Mega Darkrai",
+  "w": 489,
+  "h": 313
+ },
+ "me05-120": {
+  "file": "/public/mons/render/darkrai-mega.webp",
+  "name": "Mega Darkrai",
+  "w": 489,
+  "h": 313
+ },
+ "me03-120": {
+  "file": "/public/mons/render/zygarde-mega.webp",
+  "name": "Mega Zygarde",
+  "w": 460,
+  "h": 492
+ },
+ "me03-124": {
+  "file": "/public/mons/render/zygarde-mega.webp",
+  "name": "Mega Zygarde",
+  "w": 460,
+  "h": 492
+ }
+}

@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="stylesheet" href="/kv.css"><title>Sem internet</title><style>
+:root{--hz:max(17.5rem,50svh);--w:100vw}
+main{padding:max(1.75rem,var(--top)) var(--m) 0}main p{margin-top:.625rem;font-size:1.0625rem}
+.seen{position:absolute;left:5vw;top:calc(var(--hz) - 2vw);display:flex;gap:1.6vw}.seen .stand{width:16.6vw}
+.do{position:absolute;left:var(--m);right:var(--m);bottom:1.75rem;display:flex;flex-direction:column-reverse;gap:.625rem}
+.do p:empty{display:none}
+@media (max-height:31.25em) and (orientation:landscape){:root{--hz:56svh}.seen .stand{width:9vw}.do{right:auto;bottom:1rem;flex-direction:row;align-items:center;gap:1.5rem}}
+@media (min-width:43.75em) and (min-height:31.3em){:root{--hz:41.67vw}main{padding-top:4.5rem}h1{font-size:clamp(3.0375rem,4.86vw,4.3875rem);max-width:68vw}.top+main{padding-top:.625rem}main p{font-size:1.25rem;margin-top:1.125rem}.seen{left:var(--m);top:calc(var(--hz) - 8.4vw);gap:1.4vw}.seen .stand{width:min(14.6vw,calc((100svh - 9.5rem - var(--hz) + 8.4vw)/1.397))}.do{right:auto;bottom:2.375rem;flex-direction:row;align-items:center;gap:2rem}}
+@media (min-width:43.75em) and (max-width:52em) and (min-height:31.3em){h1{max-width:none}}
+</style><body>
+<main id="main"><h1>A internet caiu.<br>Suas cartas estão salvas.</h1><p>Quando ela voltar, você continua de onde parou.</p></main>
+<div class="seen"></div><div class="do"><button class="act">Tentar de novo</button><p id="s" role="status"></p></div>
+<script type="module">import { $, wide, land, plate, stand, card, ready, ORDER } from '/kv.js'
+if (wide) $('main').insertAdjacentHTML('beforebegin', '<nav class="top" aria-label="Principal"><a class="brand" href="/home.html" aria-label="Rasgou, início">Rasgou</a></nav>'); document.body.prepend(plate('error', 600, 440))
+$('.seen').innerHTML = ORDER.slice(0, 3).map(([id, n]) => `<div class="stand">${stand(card(id), n)}</div>`).join('')
+$('.act').addEventListener('click', () => { if (navigator.onLine) { if (history.length > 1) history.back(); else location.href = '/home.html' } else $('#s').textContent = 'Ainda sem conexão.' }); const m = $('.seen'), fit = () => { const r = document.documentElement.style; r.removeProperty('--hz'); document.body.style.minHeight = ''; const end = $('main').getBoundingClientRect().bottom + scrollY + 16, need = Math.max(end - m.offsetTop, wide || land ? 0 : end - $('.ground').offsetTop + innerWidth * 0.36); if (need > 0) r.setProperty('--hz', `${$('.ground').offsetTop + need}px`); const low = m.offsetTop + m.offsetHeight + 28 + $('.do').offsetHeight + 28; if (low > innerHeight) document.body.style.minHeight = `${low}px` }
+await ready(); fit(); addEventListener('resize', fit)</script></body></html>

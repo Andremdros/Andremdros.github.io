@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><title>trace</title><link rel="stylesheet" href="/frame.css"><style>
+body{perspective:1000px;perspective-origin:50% 52%;overflow:hidden}
+.p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open{-webkit-mask:linear-gradient(to top,#000 calc(var(--m) - 30%),#0000 var(--m));animation:rise 1.5s cubic-bezier(.3,0,.1,1) .3s both}
+.card{position:absolute;left:83.5px;top:504px;width:223px;height:312px;border-radius:11px;animation:land 1.3s cubic-bezier(.2,.7,.1,1) 1.7s both;box-shadow:0 18px 40px #0007}
+@property --m{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes rise{from{--m:44%;opacity:0}12%{opacity:1}to{--m:135%}}
+@keyframes land{from{transform:translate3d(90px,-260px,-900px) rotateZ(38deg) rotateY(-190deg);opacity:0}25%{opacity:1}to{transform:rotateY(-11deg) rotateX(-2deg)}}
+.still .open,.still .card{animation-delay:-9s}
+@media (prefers-reduced-motion:reduce){.open,.card{animation:fade .2s both}.open{-webkit-mask:none}.card{transform:rotateY(-11deg)}@keyframes fade{from{opacity:0}}}
+</style><body><img class="p" src="/public/plates/t4-sealed-mobile.webp" alt=""><img class="p open" src="/public/plates/t4-bare-mobile.webp" alt=""><img class="card" src="/public/cards/me06-138.webp" alt=""><div class="a" style="right:20px;top:18px;font-weight:600;font-size:14px;color:#fff">Pular</div><script>if(location.search)document.body.className='still';Promise.all([...document.images].map((i)=>i.decode()).concat(document.fonts.load('600 14px "Instrument Sans"'))).then(()=>{document.title='ready'})</script></body></html>

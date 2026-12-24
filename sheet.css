@@ -1,0 +1,34 @@
+@import "/button.css";
+@import "/field.css";
+html:has(.sheet[open]){overflow:hidden}
+.sheet,.sheet *{box-sizing:border-box}.sheet :where(h2,h3,p,ul,dl,dd,form,fieldset){margin:0;padding:0}.sheet ul{list-style:none}.sheet [hidden]{display:none!important}
+.sheet{--kb:0px;--room:100dvh;--m:1.25rem;position:fixed;inset:auto 0 var(--kb);width:100%;max-width:none;height:auto;max-height:calc(var(--room) - 28px);margin:0;padding:0;border:0;overflow:hidden;color:#101314;background:#dfe3e6;font:500 1rem/1.45 "Instrument Sans",sans-serif;text-align:left;-webkit-mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/16px 100%;mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/16px 100%}
+.sheet[open]{display:flex;flex-direction:column;animation:sheet-up .34s cubic-bezier(.2,.8,.2,1)}.sheet::backdrop{background:#10131480;animation:sheet-dim .34s}
+.sheet.out{transform:translateY(100%);transition:transform .22s cubic-bezier(.5,0,.8,.4)}.sheet.out::backdrop{opacity:0;transition:opacity .22s}
+@keyframes sheet-up{from{transform:translateY(100%)}}@keyframes sheet-dim{from{opacity:0}}
+.sheet-top{flex:none;position:relative;padding:2.125rem var(--m) 0;touch-action:none;cursor:grab}.sheet-top i{position:absolute;left:50%;top:15px;width:44px;height:5px;margin-left:-22px;background:#101314}
+.sheet .sheet-title{padding-bottom:.25rem;font:900 2.25rem/1 Anybody,sans-serif;font-stretch:66%;letter-spacing:0;text-transform:uppercase;text-wrap:balance}.sheet .sheet-title:is(:focus,:focus-visible){outline:0;box-shadow:none}
+.sheet-x{position:absolute;right:0;top:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);color:inherit;background:none;cursor:pointer}
+.sheet-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.25rem var(--m) calc(1.25rem + env(safe-area-inset-bottom,0px))}
+.sheet .lead{max-width:none;margin:0;font-size:1rem;line-height:1.42;font-weight:500}.sheet .small{font-size:.875rem;line-height:1.42}
+.sheet form{display:grid;gap:.75rem;max-width:none;margin-top:1rem}
+.sheet .act{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:3.75rem;padding:.5rem 1.5rem;font:800 1.0625rem/1.1 Anybody,sans-serif;font-stretch:108%;text-align:center;text-decoration:none;clip-path:var(--saw);cursor:pointer}.sheet .act[aria-busy=true]{opacity:.6}
+.sheet .link{display:inline-flex;align-items:center;min-height:3rem;padding:0;border:0;background:none;color:inherit;font:600 1rem/1.4 "Instrument Sans",sans-serif;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer}.sheet .err .link{display:inline-block;min-height:0;padding:.75rem 0;font-size:inherit}
+.sheet :is(.act,.link,.sheet-x):focus-visible{outline:3px solid #101314;outline-offset:3px;box-shadow:0 0 0 3px #fff;clip-path:none}
+.sheet .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sheet-do{display:grid;gap:.25rem;margin-top:1.25rem}.sheet-do .link{justify-self:center}
+/* a window */
+@media (min-width:43.75em) and (min-height:31.3em){
+.sheet{--m:2.75rem;inset:0;width:min(33rem,calc(100% - 4rem));height:fit-content;max-height:calc(100dvh - 4rem);margin:auto;-webkit-mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50% 100%/16px 51% repeat-x;mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50% 100%/16px 51% repeat-x}
+.sheet[open]{animation-name:sheet-in}.sheet.out{transform:translateY(24px);opacity:0;transition:transform .2s,opacity .2s}@keyframes sheet-in{from{transform:translateY(40px);opacity:0}}
+.sheet-top{padding-top:2.75rem;touch-action:auto;cursor:auto}.sheet-top i{display:none}.sheet .sheet-title{padding-right:3rem;font-size:2rem}
+.sheet-x{right:2rem;top:2.25rem;display:grid;place-items:center;width:3rem;height:3rem;clip-path:none}.sheet-x svg{width:1.125rem;height:1.125rem;fill:currentColor}
+.sheet-body{padding-bottom:2.75rem}.sheet form{gap:.875rem;margin-top:1.25rem}}
+/* with a picture on the left, torn along the form */
+.sheet-art{display:none}
+@media (min-width:43.75em) and (min-height:31.3em){.sheet.duo{width:min(62rem,calc(100% - 4rem));min-height:min(40rem,calc(100dvh - 4rem))}.sheet.duo[open]{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,45%) minmax(0,1fr)}
+.sheet-art{position:relative;display:block;grid-row:1/3;overflow:hidden;background:#b9bfc4;-webkit-mask:conic-gradient(from -135deg at right,#000 90deg,#0000 0) 100% 50%/100% 16px;mask:conic-gradient(from -135deg at right,#000 90deg,#0000 0) 100% 50%/100% 16px}.sheet.duo{--m:2.5rem}}
+@media (max-height:30em){.sheet-top{padding-top:1.75rem}.sheet .sheet-title{font-size:1.25rem}}
+@media (prefers-reduced-motion:reduce){.sheet[open],.sheet::backdrop{animation:none!important}.sheet.out,.sheet.out::backdrop{transition:none}}
+/* the cards of a sale */
+.sheet .deal{display:grid;gap:.5rem;max-height:min(17rem,38dvh);margin-top:1rem;overflow:auto;overscroll-behavior:contain}.deal li{display:grid;grid-template-columns:2.25rem minmax(0,1fr) auto;align-items:center;gap:.75rem;font-weight:600}.deal img{display:block;width:2.25rem;aspect-ratio:63/88;border-radius:2px;box-shadow:0 1px 2px #10131477}.deal b{font:750 1rem/1.2 Anybody,sans-serif;font-stretch:96%;white-space:nowrap}

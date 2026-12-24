@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="stylesheet" href="/kv.css"><link rel="stylesheet" href="/account.css"><title>Perfil</title><style>
+main{display:flex;flex-direction:column}.a,.b{display:contents}
+h1{overflow-wrap:anywhere}.who{order:1}.money{order:2;margin-top:1.25rem}.mine{order:3;margin-top:1.5rem}.orders{order:4;margin-top:2rem}.past{order:5;margin-top:2rem}.data{order:6;margin-top:2.25rem}
+.money p,.mine p{font-weight:600}.money .big{margin-top:.125rem;font-size:min(var(--s,2.75rem),calc((100vw - 2*var(--m))/(var(--n,9)*.62)))}.money .act{margin-top:1.125rem}.in{margin-top:.75rem;font-weight:600}.in:empty{display:none}
+.mine{display:flex;align-items:center;gap:1rem}.mine .worth{font:750 1.375rem/1.2 Anybody;font-stretch:104%}.mine .link{margin-left:auto;white-space:nowrap}
+section h2{margin-bottom:.625rem}.none0{padding:.75rem 0;border-top:1.5px solid #10131433;font-weight:600}
+.orders li{display:flex;align-items:center;gap:.875rem;min-height:5.75rem;padding:.625rem 0;border-top:1.5px solid #10131433}.orders .pack{width:2.25rem}.orders .to{flex:1;min-width:0}.orders .to a{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.orders .to small{display:block;margin-top:.25rem;font-size:.875rem;line-height:1.35}
+.few{display:flex;flex:none}.few img{display:block;width:2.625rem;aspect-ratio:63/88;border-radius:3px;box-shadow:0 0 0 .5px #10131444,0 2px 3px -1px #10131499}.few img+img{margin-left:-1.5rem}
+.list i{font:700 1.125rem/1 "Instrument Sans"}
+.data dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.25rem;padding-top:.75rem;border-top:1.5px solid #10131433}.data dt{font-weight:500}.data dd{min-width:0;font-weight:600;overflow-wrap:anywhere}.data .row{margin-top:.75rem}
+@media (max-width:22.44em){.few img{width:2.25rem}.orders .act{padding-inline:1rem}}
+@media (min-width:43.75em) and (min-height:31.3em){.money{--s:4rem;margin-top:2rem}.money .big{max-width:30rem;font-size:min(var(--s),calc(30rem/(var(--n,9)*.62)))}.mine{max-width:34rem}.orders,.past{margin-top:2.5rem}}
+@media (min-width:68.75em) and (min-height:31.3em){main{display:grid;grid-template-columns:minmax(0,30rem) minmax(0,36rem);justify-content:space-between;column-gap:5rem;max-width:90rem;margin:0 auto}.a,.b{display:block}.orders{margin-top:.5rem}}
+</style><body>
+<main id="main"><div class="a">
+<section class="who" aria-label="Você"><h1></h1><button type="button" class="link" id="nick"></button></section>
+<section class="money" aria-label="Saldo"><p>Saldo</p><p class="big" id="sum"></p><p class="in" role="status"></p><a class="act" href="/depositar.html">Depositar</a></section>
+<section class="mine" aria-label="Cartas"><div><p id="count"></p><p class="worth" id="worth"></p></div><a class="link" href="/collection.html">Minhas cartas</a></section>
+<section class="data"><h2>Seus dados</h2><dl><dt>Nome</dt><dd id="name"></dd><dt>E-mail</dt><dd id="mail"></dd><dt>CPF</dt><dd id="cpf"></dd></dl><div class="row"><button type="button" class="link" id="out">Sair da conta</button><button type="button" class="link" id="wipe">Apagar conta</button></div></section></div>
+<div class="b"><section class="orders"><h2>Pedidos</h2><ul></ul><a class="link" id="all" href="/orders.html" hidden></a></section>
+<section class="past"><h2>Extrato</h2><ul class="list"></ul><button type="button" class="link" id="more" hidden>Ver o extrato inteiro</button></section></div></main>
+<script type="module">
+import { q, $, plate, nav, ready, pack, many } from '/kv.js'
+import { me, cents, esc, day, signOut, erase, worth, sellable } from '/account.js'
+import { NAMES } from '/packs.js'
+import { url } from '/buy.js'
+import { ask } from '/sheet.js'
+if (!me()) { location.replace('/entrar.html?para=conta'); await new Promise(() => {}) }
+document.body.insertAdjacentHTML('afterbegin', nav(0)); document.body.prepend(plate('shelf', 780, 660))
+const FEW = 4, SOME = 8, KIND = { deposit: 'Depósito', purchase: 'Compra', refund: 'Devolução', sale: 'Venda', arena: 'Arena' }; let whole = false
+const order = (o) => `<li>${pack(o.pack)}<div class="to"><a href="/pedido.html?pedido=${o.n}">${o.qty > 1 ? `${o.qty} pacotes ` : ''}${NAMES[o.pack]}</a><small>Pedido ${o.n}, ${day(o.at)}</small></div>${o.opened ? `<span class="few" aria-hidden="true">${o.cards.slice(0, 3).map((c) => `<img src="/public/lib/${c.id}.webp" alt="" loading="lazy">`).join('')}</span>` : `<a class="act small" href="${url(o.n)}" aria-label="Abrir ${o.qty > 1 ? 'os pacotes' : 'o pacote'} do pedido ${o.n}">Abrir</a>`}</li>`
+const entry = (e) => `<li><span>${esc(e.note)}</span><b><i>${e.value < 0 ? '−' : '+'}</i>\u00a0${cents(Math.abs(e.value))}</b><small>${!KIND[e.kind] || e.note.startsWith(KIND[e.kind]) ? '' : `${KIND[e.kind]}, `}${day(e.at)}</small></li>`
+const draw = () => {
+  const a = me(); if (!a) return
+  const [first, ...rest] = a.name.trim().split(/\s+/), sold = a.cards.filter(sellable), list = a.orders.toReversed().sort((x, y) => x.opened - y.opened)
+  $('h1').textContent = a.nick ? `@${a.nick}` : `Olá, ${first}`; $('#nick').textContent = a.nick ? 'Mudar usuário' : 'Escolher usuário'; $('#sum').textContent = cents(a.balance); $('#sum').style.setProperty('--n', cents(a.balance).length)
+  $('#count').textContent = sold.length ? `${many(sold.length, 'carta')}, no valor de` : a.cards.length ? many(a.cards.length, 'carta escaneada', 'cartas escaneadas') : 'Nenhuma carta ainda'; $('#worth').textContent = sold.length ? cents(sold.reduce((x, c) => x + worth(c), 0)) : ''
+  $('#name').textContent = a.name; $('#mail').textContent = a.email; $('#cpf').textContent = a.cpfEnd ? `•••.•••.•••-${a.cpfEnd}` : 'Não informado'
+  $('.orders ul').innerHTML = list.slice(0, FEW).map(order).join('') || '<li class="none0">Nenhum pedido ainda.</li>'; $('#all').hidden = list.length <= FEW; $('#all').textContent = `Ver os ${list.length} pedidos`
+  $('.list').innerHTML = a.entries.slice(0, whole ? undefined : SOME).map(entry).join('') || '<li class="none0">Nada ainda. Seu primeiro depósito aparece aqui.</li>'; $('#more').hidden = whole || a.entries.length <= SOME
+}
+draw(); addEventListener('conta', draw); addEventListener('pageshow', (e) => { if (e.persisted) location.reload() })
+if (q.has('entrou') && me().entries[0]?.kind === 'deposit') { $('.in').textContent = `${cents(me().entries[0].value)} entraram no seu saldo.`; history.replaceState(null, '', '/conta.html') }
+$('#nick').addEventListener('click', async () => (await import('/enter.js')).openNick()); $('#more').addEventListener('click', () => { whole = true; draw() })
+$('#out').addEventListener('click', () => { signOut(); location.href = '/home.html' })
+$('#wipe').addEventListener('click', async () => { const a = me(); if (await ask({ title: 'Apagar sua conta?', text: `Você perde ${cents(a.balance)} de saldo, ${many(a.cards.length, 'carta')} e ${many(a.orders.length, 'pedido')}. Não dá para desfazer.`, yes: 'Apagar conta' })) { erase(); location.href = '/home.html' } })
+await ready()
+</script></body></html>

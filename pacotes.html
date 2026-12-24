@@ -1,0 +1,64 @@
+<!doctype html><html lang="pt-BR" data-desk="68.75em"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><title>Rasgou, pacotes de cartas Pokémon</title><link rel="stylesheet" href="/shop.css"><link rel="preload" as="image" href="/public/shop/packM-delta.avif" media="(max-width:43.74em)"><link rel="preload" as="image" href="/public/shop/pack-delta.avif" media="(min-width:43.75em)"><style>
+.intro{padding:6px var(--m) 0}.intro h1{font-size:min(2.1938rem,9.585vw)}
+.intro p{margin-top:6px;font-size:.9375rem;line-height:1.36;font-weight:600}
+.pk{position:relative;display:block}.pk img{position:absolute;display:block;max-width:none;pointer-events:none}
+.gift{margin-top:14px;font-weight:600}.gift a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap;display:inline-block;padding:10px 0}
+.top1{position:relative;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:0 24px;align-items:center;padding:20px var(--m) 44px}
+.top1 h2{font-size:2.3625rem}.top1 h2 a::after,.packs-list h3 a::after{content:"";position:absolute;inset:0}
+.top1 .price{margin:14px 0 12px;font-size:1.75rem}.top1 .act{position:relative;z-index:1;width:100%;padding:8px 12px}
+.price{display:block;font-family:Anybody;font-weight:800;font-stretch:108%;line-height:1;white-space:nowrap}
+.rest{--t:20px;position:relative;padding:34px var(--m) 44px;background:#eceff1;-webkit-mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/var(--t) 100%;mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/var(--t) 100%}
+.rest>h2{font-size:1.8563rem}
+.packs-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;margin-top:20px}
+.packs-list li{position:relative;display:flex;flex-direction:column}
+.packs-list .pk{width:min(78%,11rem);margin:0 auto 20px}
+.packs-list h3{font-size:1.4344rem;line-height:1.04;min-height:2.08em;display:flex;align-items:flex-end}
+.packs-list .act{position:relative;z-index:1;width:100%;min-height:48px;margin-top:10px;padding:8px;font-size:1.0625rem}
+/* The Arena is the one dark place of the shop: four cards of the same pack, and only the best one stands in the light. */
+.arena{--t:20px;position:relative;z-index:1;margin-top:-10px;padding:44px var(--m) 46px;background:radial-gradient(90% 60% at 50% 34%,#3b444a,#101314 72%);color:#fff;-webkit-mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/var(--t) 51% repeat-x,conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50% 100%/var(--t) 51% repeat-x;mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/var(--t) 51% repeat-x,conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50% 100%/var(--t) 51% repeat-x}
+.arena h2{font-size:2.7rem}.arena p{margin-top:8px;font-size:1rem;line-height:1.4;font-weight:600;max-width:27rem}
+.arena .act{margin-top:18px;width:100%}.arena .act:focus-visible{outline-color:#fff;box-shadow:none}
+.four{display:flex;justify-content:center;align-items:flex-end;margin:0 auto 34px;padding-top:26px;max-width:24rem}
+.four li{position:relative;flex:0 0 27%;margin:0 -1.5%;transform:rotate(var(--r)) translateY(var(--y));transform-origin:50% 100%}
+.four img{display:block;width:100%;height:auto;border-radius:4.6%/3.3%;filter:brightness(.5) saturate(.7)}
+.four .tag b{padding:6px 9px 5px;font-size:.75rem}.four li:not(.best) .tag{opacity:.75}
+.four .best{z-index:2;flex-basis:36%}.four .best img{filter:none;box-shadow:0 0 0 1px #ffffff80,0 0 46px #ffffff59,0 20px 30px -12px #000}.four .best .tag b{padding:8px 12px 7px;font-size:1rem}
+.know{position:relative;padding:36px var(--m) 40px}.know h2{font-size:1.8563rem}
+.know ol{display:grid;gap:14px;margin-top:14px}.know h3{font-size:1.4344rem}.know li p{margin-top:2px;font-size:.9375rem;line-height:1.4}
+.know .link{margin-top:8px}.know .indep{margin-top:10px;font-size:.8125rem;line-height:1.42;font-weight:600}
+@media (max-width:22.44em){.top1{gap:0 16px}.top1 h2,.top1 .price{font-size:1.9406rem}.packs-list{gap:28px 14px}.packs-list h3{font-size:1.2656rem}.four .tag b{padding:5px 7px 4px;font-size:.6875rem}.four .best .tag b{font-size:.875rem}}
+@media (max-width:18em){.top1{grid-template-columns:minmax(0,1fr)}.packs-list{grid-template-columns:minmax(0,1fr)}.packs-list h3{min-height:0}.top1 .pk{width:70%;margin:0 auto 34px}}
+@media (min-width:43.75em){.intro{padding-top:16px}.intro h1{font-size:3.375rem}.intro p{font-size:1.0625rem}.packs-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}.packs-list .pk{width:min(76%,11rem)}
+.top1{grid-template-columns:15rem minmax(0,20rem);justify-content:center;gap:0 56px;padding:28px var(--m) 60px}.top1 h2,.top1 .price{font-size:3.375rem}
+.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 6vw;padding:56px var(--m) 60px;background:radial-gradient(46% 90% at 27% 46%,#3b444a,#101314 78%)}.arena h2{font-size:4.3875rem}.arena p{font-size:1.125rem}.arena .act{width:auto;min-width:17rem}.four{width:100%;max-width:32rem;margin:0 auto}
+.know{padding:48px var(--m) 52px}.know ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;max-width:70rem}.know li p{font-size:1rem}}
+@media (min-width:43.75em) and (min-height:31.26em){main{padding-top:72px}.tab main{padding-top:0}}
+@media (min-width:68.75em){.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.intro{align-self:center;padding:14px 0 40px var(--m)}.intro h1{font-size:5.0625rem;line-height:1}.intro p{max-width:27rem;margin-top:14px;font-size:1.125rem}
+.top1{grid-template-columns:minmax(0,12.5rem) minmax(0,19rem);gap:0 44px;justify-content:start;padding:18px var(--m) 56px 0}.top1 h2,.top1 .price{font-size:3.2063rem}
+.rest{grid-column:1/-1;padding-top:38px}.packs-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 32px;margin-top:22px}.packs-list .pk{width:min(72%,10rem);margin-bottom:18px}.packs-list h3{font-size:1.35rem;min-height:2.08em}}
+@media (max-width:43.74em){.packs-list li:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;column-gap:16px}.packs-list li:last-child:nth-child(odd) .pk{grid-row:1/3;margin-bottom:0}.packs-list li:last-child:nth-child(odd) h3{align-self:end;min-height:0;font-size:1.8563rem}.packs-list li:last-child:nth-child(odd) .act{align-self:start}}
+</style><body>
+<header class="top"></header>
+<main><div class="shop"><div class="back"><img class="plate" alt=""></div>
+<div class="intro"><h1>Escolha um pacote</h1><p>Deposite e abra quantos quiser. Cada pacote tem 1 carta Pokémon, para guardar ou vender.</p></div>
+<section class="top1" aria-labelledby="first"></section>
+<section class="rest"><h2>Todos os pacotes</h2><ul class="packs-list"></ul></section></div>
+<section class="arena" aria-labelledby="arena"><ul class="four" aria-hidden="true"></ul><div><h2 id="arena">Arena</h2><p>4 jogadores abrem o mesmo pacote. Quem tirar a carta de maior valor fica com ela.</p><a class="act" href="/arena.html">Entrar na Arena</a></div></section>
+<section class="know"><h2>Como funciona</h2><ol><li><h3>Deposite</h3><p>O saldo fica na sua conta e vale para qualquer pacote.</p></li><li><h3>Abra</h3><p>De 1 a 10 pacotes por vez. A carta é sorteada na hora.</p></li><li><h3>Guarde ou venda</h3><p>Toda carta mostra quanto vale. Vendeu, o valor volta para o saldo.</p></li></ol><a class="link" href="/chances.html">Ver as chances de cada raridade</a><p class="indep">Loja independente, sem vínculo com a The Pokémon Company.</p></section></main>
+<script type="module">
+import { $, PACKS, NAMES, money, pic, floor } from '/shop.js'
+import { worth } from '/account.js'
+import { waiting } from '/gift.js'
+import { url } from '/buy.js'
+const gift = waiting(); if (gift) $('.intro').insertAdjacentHTML('beforeend', `<p class="gift">Seu pacote de presente está fechado. <a href="${url(gift.n)}">Abrir agora</a></p>`)
+const FIRST = 'delta', ORDER = Object.keys(PACKS), large = matchMedia('(min-width:43.75em)'), top1 = $('.top1'), list = $('.packs-list')
+// The buttons lead to the page of the pack and not straight to the opening: a stray tap in the grid would spend the balance.
+const act = (id, say = 'Escolher') => `<a class="act" href="/pacote.html?p=${id}" aria-label="Escolher ${NAMES[id]}, ${money(PACKS[id].cents)}">${say}</a>`, name = (id) => `<a href="/pacote.html?p=${id}" tabindex="-1">${NAMES[id]}</a>`
+const lead = () => { top1.innerHTML = `${pic(FIRST, large.matches ? 'pack' : 'packM', true)}<div><h2 id="first">${name(FIRST)}</h2><span class="price">${money(PACKS[FIRST].cents)}</span>${act(FIRST)}</div>` }
+const ground = () => { const st = $('.shop'), r = $('.pk', top1).getBoundingClientRect(); floor(st, $('.plate'), innerWidth >= 700 ? 'plate-home' : 'plate-homeM', { horizon: r.top + scrollY - st.offsetTop + r.height * .72 }) }
+lead(); list.innerHTML = ORDER.map((id) => `<li>${pic(id)}<h3>${name(id)}</h3>${act(id, money(PACKS[id].cents))}</li>`).join('')
+// One round as it could end: [card, tilt, drop].
+$('.four').innerHTML = [['me06-068', -9, 3], ['me06-019', -3, 0], ['me06-114', 2, 0], ['me06-088', 9, 3]].map(([id, r, y]) => `<li${id === 'me06-114' ? ' class="best"' : ''} style="--r:${r}deg;--y:${y}%"><img src="/public/${id === 'me06-114' ? 'cards' : 'lib'}/${id}.webp" alt="" width="600" height="825" loading="lazy"><span class="tag"><b>${money(worth({ id }))}</b></span></li>`).join('')
+ground(); large.addEventListener('change', () => { lead(); ground() }); addEventListener('resize', ground); await document.fonts.ready; ground()
+</script></body></html>

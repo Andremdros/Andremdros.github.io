@@ -1,0 +1,11 @@
+/* The main action, on every page: a thick key of yellow foil. The borders are the room it moves in: --p is how far it is pressed, --d how thick it is. */
+@property --p{syntax:"<length>";inherits:false;initial-value:0px}
+.act{--d:7px;position:relative;isolation:isolate;border:solid #0000;border-width:var(--p) 0 calc(var(--d) - var(--p));background:repeating-linear-gradient(90deg,rgb(130 84 0/.3) 0 2px,#0000 2px 5px) 0 var(--p)/15px calc(100% - var(--d)) no-repeat,repeating-linear-gradient(90deg,rgb(130 84 0/.3) 0 2px,#0000 2px 5px) 100% var(--p)/15px calc(100% - var(--d)) no-repeat,linear-gradient(#fff3a8,#ffd91f 9%,#ffcb05 58%,#f3b200 92%,#ffe066) 0 var(--p)/100% calc(100% - var(--d)) no-repeat,linear-gradient(#a86e00,#7d4f00) 0 100%/100% calc(100% - var(--d)) no-repeat;background-origin:border-box;background-clip:border-box;color:#101314;font-weight:800;transition:--p .14s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.act:active,.act[aria-busy=true]{--p:5px;transition-duration:.04s}.act:disabled{cursor:default}
+@media (hover:hover){.act::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:40%;background:linear-gradient(100deg,#0000,rgb(255 255 255/.8) 50%,#0000);transform:translateX(-130%);opacity:0}.act:hover::after{opacity:1;transform:translateX(320%);transition:transform .7s ease}}
+/* What a button says is in capitals, on every page. The small line inside it keeps its case. */
+:is(.act,.buy,.key,.pick,.bar-btn,.over .how){text-transform:uppercase}:is(.act,.buy) small{text-transform:none}
+/* The second choice beside it stays flat. */
+.act:is(.free,.dark,[aria-disabled]){border:0;--p:0px}.act:is(.free,.dark,[aria-disabled])::after{content:none}
+@media (prefers-reduced-motion:reduce){.act{transition:none}.act::after{content:none!important}}
+@media (forced-colors:active){.act{border:2px solid;clip-path:none}}

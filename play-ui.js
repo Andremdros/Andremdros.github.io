@@ -1,0 +1,8 @@
+const q = new URLSearchParams(location.search), m = innerWidth < 700, saw = (n = 7, d = 7) => { const p = []; for (let i = 0; i <= n * 2; i++) p.push(`calc(100% - ${i % 2 ? 0 : d}px) ${i / (n * 2) * 100}%`); for (let i = n * 2; i >= 0; i--) p.push(`${i % 2 ? 0 : d}px ${i / (n * 2) * 100}%`); return `polygon(${p.join(',')})` }
+document.documentElement.style.setProperty('--saw', saw())
+const s = (st, html, cls = '') => `<div class="a ui ${cls}" style="${st}">${html}</div>`
+document.body.insertAdjacentHTML('beforeend', q.get('act') === 'rise' ? s(`right:${m ? 20 : 40}px;top:${m ? 18 : 34}px;font-weight:600;color:#fff;cursor:pointer`, 'Pular', 'skip')
+  : s(`left:0;right:0;text-align:center;${m ? 'bottom:62px' : 'bottom:40px'};font-weight:600;font-size:${m ? 16 : 17}px`, 'Puxe a borda para abrir', 'hint') + s(m ? 'left:20px;top:20px;font-size:18px;color:#fff' : 'left:40px;top:34px;font-size:20px;color:#fff', '3 de 6', 'd show') + s(m ? 'left:20px;top:756px' : 'left:1160px;top:780px', `<button class="buy" style="width:${m ? 350 : 240}px">Próxima carta</button>`, 'show'))
+if (q.get('rec')) { const d = document.createElement('div'); d.className = 'dot'; document.body.append(d); const mv = (e) => { d.style.left = `${e.clientX}px`; d.style.top = `${e.clientY}px` }; addEventListener('pointerdown', (e) => { mv(e); d.style.opacity = 1 }); addEventListener('pointermove', mv); addEventListener('pointerup', () => { d.style.opacity = 0 }) }
+await Promise.all(['700 17px Anybody', '900 100px Anybody', '600 15px "Instrument Sans"'].map((x) => document.fonts.load(x)))
+await import('/build/play.js')

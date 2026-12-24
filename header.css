@@ -1,0 +1,37 @@
+@import "/button.css";
+:root{--navh:0px}
+html{scroll-padding-top:calc(var(--toph,0px) + 14px)!important;scroll-padding-bottom:calc(var(--navh) + 14px)}
+.top{--teeth:8px;position:sticky;top:0;z-index:9;display:flex;align-items:center;column-gap:8px;padding:5px var(--m) 3px;margin-bottom:12px;font-weight:600;font-size:.9375rem}
+.top::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(var(--teeth)*-1);background:#eceff1;-webkit-mask:conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50% 100%/calc(var(--teeth)*2) 100%;mask:conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50% 100%/calc(var(--teeth)*2) 100%}
+.top a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;white-space:nowrap}
+.brand{gap:9px;font:900 1.25rem/1 Anybody;font-stretch:150%}.brand-mark{flex:none;width:auto;height:1.375em;fill:currentColor;overflow:visible}
+.top>.brand{flex:none;margin-right:auto}
+.bar-you{display:flex;align-items:center;column-gap:8px}
+.top .bar-btn{justify-content:center;padding:0 16px;font:750 .875rem/1 Anybody;font-stretch:104%;background:#cfd5d9;clip-path:var(--saw)}.top .bar-purse{background:var(--ink);color:#fff}.top .bar-btn.main{border:solid #0000;border-width:0 0 4px;background:linear-gradient(#fff3a8,#ffd91f 9%,#ffcb05 58%,#f3b200) 0 0/100% calc(100% - 4px) no-repeat,linear-gradient(#a86e00,#7d4f00);background-origin:border-box;color:#101314}.top .bar-btn.main:active{border-width:3px 0 1px;background-position:0 3px,0 0;background-size:100% calc(100% - 4px),100% 100%}.top .bar-btn:focus-visible{clip-path:none}
+.bar-nav b{display:inline-grid;place-items:center;min-width:1.375rem;height:1.375rem;padding:0 5px;background:var(--ink);color:#fff;font:700 .75rem/1 Anybody}
+.bar-short{display:none}
+/* phone: the places live in a bar at the bottom, in reach of the thumb. It is the same list as in the header. */
+@media (max-width:43.74em){
+.brand{gap:8px;font-size:1.0625rem;font-stretch:132%}.top .bar-btn{padding:0 13px}
+html:has(.top .bar-nav){--navh:calc(64px + env(safe-area-inset-bottom,0px))}
+html:has(.top .bar-nav) body{padding-bottom:var(--navh)}
+.bar-nav{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--navh);padding:9px 6px env(safe-area-inset-bottom,0px);background:#eceff1;-webkit-mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/16px 100%;mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/16px 100%}
+.bar-nav a{position:relative;flex-direction:column;justify-content:center;gap:4px;min-width:0;font-size:.75rem;line-height:1.1}
+.bar-nav svg{width:46px;height:26px;padding:2px 0;fill:currentColor}.bar-nav [aria-current]{font-weight:700}.bar-nav [aria-current] svg{background:var(--ink);color:#fff;clip-path:var(--saw)}
+.bar-nav a:focus-visible{outline-offset:-4px;box-shadow:none}
+.bar-nav b{position:absolute;left:calc(50% + 7px);top:3px;min-width:1.125rem;height:1.125rem;padding:0 4px;font-size:.6875rem;box-shadow:0 0 0 2px #eceff1}
+.bar-long{display:none}.bar-short{display:inline}}
+@media (max-width:43.74em) and (max-height:26em){html:has(.top .bar-nav){--navh:calc(50px + env(safe-area-inset-bottom,0px))}.bar-nav a{flex-direction:row}.bar-nav svg{width:34px}.bar-nav b{left:calc(50% - 22px)}}
+@media (max-width:22.44em){.top{font-size:.8125rem;column-gap:6px}.brand{gap:6px;font-size:1rem;font-stretch:125%}.bar-you{column-gap:6px}.top .bar-btn{padding:0 10px;font-size:.8125rem;font-stretch:88%}}
+@media (max-width:18em){.top{position:relative;flex-wrap:wrap}.bar-nav{font-stretch:80%}.bar-nav a{font-size:.625rem}}
+@media (min-width:43.75em){.top{column-gap:30px;font-size:1rem}.brand{font-size:1.5rem}.bar-nav{display:flex;align-items:center;column-gap:26px}.bar-nav svg{display:none}.bar-nav b{margin-left:6px}.bar-nav [aria-current]{box-shadow:inset 0 -9px 0 -6px var(--ink)}.top .bar-btn{min-height:38px;font-size:.9375rem}}
+@media (min-width:43.75em) and (max-width:64em){.top{column-gap:18px;font-size:.9375rem}.bar-nav{column-gap:16px}.brand{font-size:1.25rem}.bar-long{display:none}.bar-short{display:inline}}
+@media (min-width:43.75em) and (max-width:54em){.top{column-gap:12px;font-size:.875rem}.bar-nav{column-gap:10px}.brand{gap:7px;font-size:1.0625rem;font-stretch:125%}.bar-you{column-gap:6px}.top .bar-btn{padding:0 11px;font-size:.8125rem;font-stretch:92%}}
+@media (min-width:43.75em) and (max-height:31.25em){.top{padding-top:0}.brand{font-size:1.0625rem}}
+/* "Por nossa conta": a round sticker with the teeth of a pack. Its size comes from the font size. */
+.stick{position:absolute;display:block;width:6.6em;height:6.6em;rotate:-11deg;filter:drop-shadow(0 2px 1px #10131459) drop-shadow(0 8px 10px #10131459);pointer-events:none}
+.stick b{display:grid;place-content:center;width:100%;height:100%;background:linear-gradient(118deg,#101314 30%,#4a555c 45%,#101314 58%);color:#fff;font:850 1em/1.02 Anybody,sans-serif;font-stretch:118%;text-align:center;clip-path:polygon(50.0% 0.0%,56.2% 6.9%,64.1% 2.0%,68.1% 10.4%,77.0% 7.9%,78.5% 17.1%,87.8% 17.3%,86.6% 26.5%,95.5% 29.2%,91.7% 37.7%,99.5% 42.9%,93.5% 50.0%,99.5% 57.1%,91.7% 62.3%,95.5% 70.8%,86.6% 73.5%,87.8% 82.7%,78.5% 82.9%,77.0% 92.1%,68.1% 89.6%,64.1% 98.0%,56.2% 93.1%,50.0% 100.0%,43.8% 93.1%,35.9% 98.0%,31.9% 89.6%,23.0% 92.1%,21.5% 82.9%,12.2% 82.7%,13.4% 73.5%,4.5% 70.8%,8.3% 62.3%,0.5% 57.1%,6.5% 50.0%,0.5% 42.9%,8.3% 37.7%,4.5% 29.2%,13.4% 26.5%,12.2% 17.3%,21.5% 17.1%,23.0% 7.9%,31.9% 10.4%,35.9% 2.0%,43.8% 6.9%)}
+
+/* only in the shared copy */
+body:has(.top)::before{content:"Protótipo. Não use dados reais, nenhum pagamento é feito.";display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:26px;padding:0 12px;background:#101314;color:#fff;font:600 .75rem/1 "Instrument Sans",system-ui,sans-serif;white-space:nowrap}
+@media (min-width:43.75em) and (min-height:31.26em){body:has(.top)::before{position:fixed;z-index:10;inset:0 0 auto}body:has(.top){padding-top:26px}header.top{top:26px!important}}

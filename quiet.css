@@ -1,0 +1,32 @@
+@font-face{font-family:Anybody;src:url(/public/fonts/anybody-latin-standard-normal.woff2);font-weight:100 900;font-stretch:50% 150%;font-display:block}
+@font-face{font-family:"Instrument Sans";src:url(/public/fonts/instrument-sans-latin-wdth-normal.woff2);font-weight:400 700;font-stretch:75% 100%;font-display:block}
+:root{--ink:#101314;--paper:#fff;--film:#b9bfc4;--ground:#c3c8cc;--alert:#a3210b;--m:40px;--hit:48px;--lead:44px;--title:28px;--act:17px;--text:16px;--note:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{position:relative;min-height:100vh;color:var(--ink);font:500 var(--text)/1.5 "Instrument Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;text-wrap:pretty}
+ul,ol{list-style:none}
+a,button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0;text-decoration:none}
+button,label,summary{cursor:pointer}
+h1,h2,.d{font-family:Anybody,sans-serif;font-weight:750;font-stretch:112%;letter-spacing:-.005em;line-height:1.08;hyphens:manual;text-wrap:balance}
+h1{font-size:var(--lead)}h2{font-size:var(--title)}
+.note{font-size:var(--note);line-height:1.45}
+.plate{position:absolute;left:0;top:0;width:100%;height:100vh;object-fit:cover;z-index:-1;pointer-events:none}
+.top{position:absolute;z-index:5;left:var(--m);right:var(--m);top:18px;display:flex;align-items:center;gap:30px;height:var(--hit);font-weight:600}
+.top a{display:inline-flex;align-items:center;min-height:var(--hit);min-width:44px}
+.brand{font:900 24px/1 Anybody;font-stretch:150%;margin-right:auto}
+.top [aria-current]{box-shadow:inset 0 -13px 0 -10px var(--ink)}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 34px;background:var(--ink);color:var(--paper);font:700 var(--act)/1.1 Anybody;font-stretch:108%;text-align:center;clip-path:var(--saw)}
+.link{display:inline-flex;align-items:center;min-height:var(--hit);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}
+.act:focus-visible{clip-path:none;box-shadow:0 0 0 3px var(--paper);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stand{position:absolute;aspect-ratio:63/88}
+.stand img{display:block;width:100%;border-radius:4.6%/3.3%}
+.stand>img:first-child{box-shadow:0 1px 0 #fff8,0 14px 22px -10px #10131455}
+.stand .mirror{position:absolute;left:0;top:100%;height:34%;object-fit:cover;object-position:50% 100%;transform:scaleY(-1);opacity:.5;filter:blur(2.5px);-webkit-mask:linear-gradient(to top,#000,#0006 35%,#0000);mask:linear-gradient(to top,#000,#0006 35%,#0000)}
+.stand::after{content:"";position:absolute;left:1%;right:1%;bottom:-3px;height:7px;background:#101314;opacity:.42;filter:blur(3px);z-index:-1}
+@media (max-width:699px){:root{--m:20px;--lead:30px;--title:22px}.top{top:42px;gap:0;justify-content:space-between}.top .home{font-size:0;margin:0}.top .home::after{content:"Voltar";font:600 16px/1 "Instrument Sans"}.top a{font-size:15px}.brand{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.bar{background:var(--ground);-webkit-mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/26px 100%;mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/26px 100%}
+.demo{font-size:13px;line-height:1.4}

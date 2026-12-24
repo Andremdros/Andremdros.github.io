@@ -1,0 +1,57 @@
+{
+ "me06-138": {
+  "file": "/public/mons/vendaval.glb",
+  "name": "Vendaval",
+  "height": 1
+ },
+ "me06-141": {
+  "file": "/public/mons/vendaval.glb",
+  "name": "Vendaval",
+  "height": 1
+ },
+ "me02.5-284": {
+  "file": "/public/mons/penumbra.glb",
+  "name": "Penumbra",
+  "height": 1
+ },
+ "me02-125": {
+  "file": "/public/mons/brasa.glb",
+  "name": "Brasa",
+  "height": 1
+ },
+ "me02-130": {
+  "file": "/public/mons/brasa.glb",
+  "name": "Brasa",
+  "height": 1
+ },
+ "me01-188": {
+  "file": "/public/mons/impacto.glb",
+  "name": "Impacto",
+  "height": 1
+ },
+ "me04-116": {
+  "file": "/public/mons/mare.glb",
+  "name": "Maré",
+  "height": 1
+ },
+ "me04-122": {
+  "file": "/public/mons/mare.glb",
+  "name": "Maré",
+  "height": 1
+ },
+ "me05-116": {
+  "file": "/public/mons/eclipse.glb",
+  "name": "Eclipse",
+  "height": 1
+ },
+ "me05-120": {
+  "file": "/public/mons/eclipse.glb",
+  "name": "Eclipse",
+  "height": 1
+ },
+ "me03-124": {
+  "file": "/public/mons/prumo.glb",
+  "name": "Prumo",
+  "height": 1
+ }
+}

@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="stylesheet" href="/kv.css"><title>Carta</title><style>
+:root{--hz:27.5rem;--w:max(100vw,calc(var(--hz)/var(--f)))}
+.hold{width:min(18.5rem,76vw);margin:1rem auto 0;--mir:13%;perspective:1500px;touch-action:pan-y}
+.hold .stand{transform-style:preserve-3d;transform:rotateY(var(--ry,-7deg));transform-origin:50% 100%;transition:transform .18s cubic-bezier(.33,1,.68,1)}
+.edge{position:absolute;right:0;top:1.4%;bottom:1.4%;width:.375rem;background:linear-gradient(90deg,#f1f1ec,#c9c9c2);transform:rotateY(90deg);transform-origin:100% 50%}
+.window,.gloss{position:absolute;pointer-events:none}
+.window{left:7.6%;right:7.4%;top:10.9%;bottom:52.4%;mix-blend-mode:color-dodge;opacity:.36;background:linear-gradient(115deg,#0000 18%,#1f8f8a 27%,#6fc7e8 33%,#7a6cf0 38%,#0000 46%,#0000 52%,#20917c 58%,#8fd0f2 63%,#c96fd0 69%,#0000 78%) var(--px,46%) 0/240% 100%}.window.full{inset:0;border-radius:4.6%/3.3%;opacity:.26}
+.gloss{inset:0;border-radius:4.6%/3.3%;background:linear-gradient(115deg,#fff0 38%,#ffffff1f 47%,#ffffff1f 51%,#fff0 60%) var(--px,46%) 0/240% 100%}
+main{padding:0 var(--m) 3rem}
+.say{padding-top:3.75rem}
+h1{font-size:min(2.875rem,calc((100vw - 2*var(--m))/(var(--len)*.52)));overflow-wrap:normal}
+.lead{font-weight:600;margin-top:.5rem}
+.lines>*{margin-top:1.375rem}
+.from{display:block;margin-top:.25rem;font-size:.875rem;line-height:1.4;font-weight:500}.price{display:block;font:850 2.25rem/1.1 Anybody;font-stretch:108%}.do{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem}.lines>.do{margin-top:1rem}@media (max-width:43.74em){.do .act{width:100%}}
+details{margin-top:.625rem}summary{list-style:none}summary::-webkit-details-marker{display:none}
+.rules{max-width:62ch;padding:.5rem 0 0}.rules h2{font-size:min(1.5188rem,10.125vw);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;column-gap:1rem;align-items:baseline}.rules p{margin:.25rem 0 1rem}.cost{font:600 .875rem/1.4 "Instrument Sans";letter-spacing:0}
+.facts{display:flex;flex-wrap:wrap;gap:.75rem 2.25rem}dt{font-size:.875rem;line-height:1.3}dd{font-weight:600}
+@media (max-width:22.44em){:root{--hz:23.5rem}}
+@media (max-height:31.25em) and (orientation:landscape){:root{--hz:17rem}main{display:grid;grid-template-columns:14rem 1fr;gap:2.5rem;align-items:end}.hold{width:13rem;margin-top:.25rem}.say{padding:0}}
+@media (min-width:43.75em) and (min-height:31.3em){:root{--hz:max(47rem,calc(100svh - 9.25rem))}main{display:grid;grid-template-columns:minmax(18rem,31rem) minmax(0,34rem);column-gap:clamp(2.5rem,9vw,9.5rem);justify-content:center;align-items:end;padding:0 var(--m) 4.5rem}
+.hold{width:100%;margin:.875rem 0 0;--mir:9%;perspective:1900px}.edge{width:.5625rem}.say{padding:0 0 .25rem;align-self:end}h1{font-size:5.0625rem}.lead{font-size:1.25rem;margin-top:.75rem}.lines{margin-top:3.5rem}}
+@media (max-height:31.25em) and (max-width:40em) and (orientation:landscape){:root{--hz:15rem}main{grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:1.5rem;align-items:start}.hold{width:100%}h1{font-size:2.1938rem}}
+@media (min-width:43.75em) and (max-width:68.75em) and (min-height:31.3em){:root{--lift:clamp(0rem,calc((100svh - 44rem)*.42),12rem);--hz:calc(37.5rem + var(--lift))}main{margin-top:var(--lift);grid-template-columns:minmax(0,24rem) minmax(0,1fr);column-gap:2.5rem}h1{font-size:min(4.5rem,calc((100vw - 2*var(--m) - 26.5rem)/(var(--len)*.52)))}}
+</style><body>
+<main id="main"><div class="hold"><div class="stand"></div></div><div class="say"></div></main>
+<script type="module">
+import { q, $, plate, nav, card, ready, stand, many } from '/kv.js'
+import { own, unscan, sell, sellable, worth, cents, day, esc } from '/account.js'
+import { CARD, tier } from '/kv-reveal/cards.js'
+import { NAMES } from '/packs.js'
+import { VALUED } from '/values.js'
+import { ask } from '/sheet.js'
+// ?u= is one card of the person. ?id= is any card, owned or not.
+const all = own()?.cards ?? [], mine = all.find((c) => c.u === q.get('u')) ?? all.findLast((c) => c.id === q.get('id')), id = mine?.id ?? q.get('id'), c = CARD(id); if (!c) { location.replace('/collection.html'); await new Promise(() => {}) }
+document.body.insertAdjacentHTML('afterbegin', nav(1)); document.body.prepend(plate('detail', 800, 452))
+// The sets came with the text of these cards only.
+const TEXTS = new Set(Object.entries({ me04: '001 006 007 013 021 028 029 036 048 055 062 070 083', me05: '002 003 008 014 015 022 030 037 038 045 053 054 060 066 073 080 084', me06: '001 004 005 009 012 017 020 023 024 031 033 038 041 042 047 052 058 063 064 071 077 086 087 092 099 138' }).flatMap(([s, l]) => l.split(' ').map((n) => `${s}-${n}`)))
+const load = async (u) => { const r = await fetch(u); return r.ok ? r.json() : null }, [set, num] = id.split('-'), base = (await load('/public/lib/all.json'))[set].official, from = c.set ?? NAMES[c.pack], more = TEXTS.has(id) ? await load(`/data/pt-${id}.json`) : null
+const same = mine ? all.filter((x) => x.id === id && !!x.shine === !!mine.shine && (x.from === 'scan') === (mine.from === 'scan')) : [], price = worth(mine ?? { id }), safe = esc(c.name); document.title = c.name
+$('.stand').innerHTML = `${stand(card(id), `Carta ${safe}, ${from} ${num}`)}<span class="window"></span><span class="gloss"></span><span class="edge"></span>`; if (tier(id) > 2) $('.window').classList.add('full'); else if (!mine?.shine) $('.window').remove()
+const list = (l) => l?.map((w) => `${w.type} ${w.value}`).join(', ') ?? 'Nenhuma', facts = more ? [['PS', more.hp], ['Tipo', more.types?.join(', ')], ['Fraqueza', more.hp && list(more.weaknesses)], ['Resistência', more.hp && list(more.resistances)], ['Recuo', more.retreat && many(more.retreat, 'energia')], ['Ilustração', more.illustrator]].filter(([, v]) => v) : []
+const rules = more ? [...(more.abilities ?? []).map((a) => `<h2>${a.name}<span class="cost">${a.type}</span></h2><p>${a.effect}</p>`), ...(more.attacks ?? []).map((k) => `<h2>${k.name}<span class="cost">${[k.cost?.join(' + '), k.damage && `${k.damage} de dano`].filter(Boolean).join(', ')}</span></h2>${k.effect ? `<p>${k.effect}</p>` : ''}`), more.effect ? `<p>${more.effect}</p>` : ''].join('') : ''
+const where = !mine ? '<p>Você não tem esta carta.</p>' : `<p><b>${{ scan: 'Escaneada', arena: 'Ganha na arena', pack: 'Tirada do pacote' }[mine.from] ?? ''}</b>, ${day(mine.at)}${same.length > 1 ? `. Você tem ${many(same.length, 'cópia')}` : ''}${mine.from === 'pack' && mine.n ? `<br><a class="link" href="/pedido.html?pedido=${mine.n}">Pedido ${mine.n}</a>` : ''}</p>`
+$('.say').innerHTML = `<h1 style="--len:${Math.max(...c.name.split(' ').map((w) => w.length))}">${safe}</h1><p class="lead">${c.rarity}${mine?.shine ? ', holo reversa' : ''}<br>${num}/${String(base).padStart(3, '0')}, ${from}</p>
+<div class="lines"><p><span class="price">${cents(price)}</span><small class="from">Preço de referência do Cardmarket em ${VALUED}, convertido para real.</small></p><div class="do">${mine && sellable(mine) ? `<button type="button" class="act" id="sell">Vender por ${cents(price)}</button>` : ''}${mine?.from === 'scan' ? '<button type="button" class="link" id="out">Tirar da coleção</button>' : ''}<a class="link" href="/collection.html">${mine ? 'Minhas cartas' : 'Ver minhas cartas'}</a></div>${where}</div>
+${more ? `<details><summary class="link">Texto da carta</summary><div class="rules">${rules}<dl class="facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></details>` : ''}`
+$('#sell')?.addEventListener('click', async () => { if (!await ask({ title: `Vender ${safe}?`, text: `${same.length > 1 ? `Vende 1 das suas ${same.length} cópias. ` : ''}${cents(price)} entram no seu saldo na hora. Não dá para desfazer.`, yes: `Vender por ${cents(price)}` })) return; sell(mine.u); location.replace(own().cards.length ? '/collection.html?vendeu' : '/empty.html') })
+$('#out')?.addEventListener('click', () => { unscan(id); location.replace('/collection.html') })
+const h = $('.hold'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; if (!calm) h.addEventListener('pointermove', (e) => { const r = h.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; h.style.setProperty('--ry', `${(x - 0.5) * 18}deg`); h.style.setProperty('--px', `${100 - x * 100}%`) })
+h.addEventListener('pointerleave', () => { h.style.removeProperty('--ry'); h.style.removeProperty('--px') })
+await ready()
+</script></body></html>

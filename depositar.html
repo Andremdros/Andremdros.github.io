@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="stylesheet" href="/kv.css"><link rel="stylesheet" href="/account.css"><link rel="stylesheet" href="/form.css"><title>Depositar</title><body>
+<main id="main"><h1 tabindex="-1">Depositar</h1><div class="de"></div></main>
+<script type="module">
+import { q, $, plate, nav, ready } from '/kv.js'
+import { me } from '/account.js'
+import { form, open } from '/deposit.js'
+if (!me()) { location.replace('/entrar.html?para=depositar'); await new Promise(() => {}) }
+document.body.insertAdjacentHTML('afterbegin', nav(0)); document.body.prepend(plate('empty', 640, 560))
+const need = Math.max(0, Math.min(5000000, Math.round(+q.get('falta')) || 0)), h = $('h1'), done = () => location.replace('/conta.html?entrou')
+if (matchMedia('(max-width:43.74em)').matches) { h.className = 'sr'; const near = document.referrer.startsWith(`${location.origin}/`) && history.length > 1; await open({ need, done, closed: () => { if (near) history.back(); else location.replace('/conta.html') } }) }
+else form($('.de'), { need, done, call: (t) => { h.textContent = t }, focus: () => { h.focus({ focusVisible: false }); scrollTo(0, 0) } })
+await ready(); document.title = 'Depositar'
+</script></body></html>

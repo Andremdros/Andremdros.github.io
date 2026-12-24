@@ -1,0 +1,13 @@
+@font-face{font-family:Anybody;src:url(/public/fonts/anybody-latin-standard-normal.woff2);font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:"Instrument Sans";src:url(/public/fonts/instrument-sans-latin-wdth-normal.woff2);font-weight:400 700;font-stretch:75% 100%}
+:root{--ink:#101314;--paper:#fff;--day:#fffdf6}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:100vw;height:100vh;overflow:hidden;font:500 15px/1.45 "Instrument Sans",sans-serif;color:var(--ink);background:#c9cfd2;-webkit-font-smoothing:antialiased}
+.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a{position:absolute}
+.d{font-family:Anybody;font-weight:750;font-stretch:112%;letter-spacing:-.005em;line-height:1}
+a,button{color:inherit;text-decoration:none;font:inherit;border:0;background:none}
+nav{display:flex;gap:30px;font-weight:600}
+.buy{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 34px;background:var(--ink);color:#fff;font-family:Anybody;font-weight:700;font-stretch:108%;font-size:17px;line-height:1;white-space:nowrap;
+ clip-path:var(--saw)}
+.day{background:var(--paper);color:var(--ink)}

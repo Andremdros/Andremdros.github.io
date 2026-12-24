@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="stylesheet" href="/kv.css"><link rel="stylesheet" href="/account.css"><link rel="stylesheet" href="/form.css"><title>Entrar</title><style>
+.fan{display:none}
+/* phone: the form is in the sheet, and the cards stand behind it */
+@media (max-width:43.74em){.fan{display:flex;justify-content:center;gap:.75rem;padding-top:.5rem}.fan .stand{flex:none;width:28%;--mir:20%}}
+@media (min-width:68.75em) and (min-height:31.3em){.fan{display:flex;align-items:flex-end;justify-content:center;gap:1.75rem;padding-top:1rem}.fan .stand{flex:none;width:15rem;--mir:20%}.fan .stand:first-child{width:12.5rem;transform:perspective(1200px) rotateY(14deg)}.fan .stand:last-child{width:12.5rem;transform:perspective(1200px) rotateY(-14deg)}}
+</style><body>
+<main id="main"><h1 class="sr"></h1><div class="fan" aria-hidden="true"></div></main>
+<script type="module">
+import { q, $, plate, nav, ready, stand, card } from '/kv.js'
+import { me } from '/account.js'
+import { open, known } from '/enter.js'
+const para = known(q.get('para')), fresh = q.has('nova'), done = (p, born) => location.replace(born && !para ? `/kv-reveal/play.html?pedido=${born}` : `/${para && para !== 'abrir' ? para : 'conta'}.html`)
+if (me()) { done(); await new Promise(() => {}) }
+document.body.insertAdjacentHTML('afterbegin', nav(0)); document.body.prepend(plate('empty', 640, 560)); $('.fan').innerHTML = ['me06-058', 'me06-138', 'me06-042'].map((id) => `<div class="stand">${stand(card(id), '')}</div>`).join('')
+document.title = $('h1').textContent = fresh ? 'Cadastrar' : 'Entrar'; const near = document.referrer.startsWith(`${location.origin}/`) && history.length > 1
+await open({ fresh, para, done, closed: () => { if (me()) done(); else if (near) history.back(); else location.replace('/home.html') } })
+const title = document.title; await ready(); document.title = title
+</script></body></html>

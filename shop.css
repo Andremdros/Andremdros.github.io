@@ -1,0 +1,37 @@
+@import "/header.css";
+@font-face{font-family:Anybody;src:url(/public/fonts/anybody-latin-standard-normal.woff2);font-weight:100 900;font-stretch:50% 150%;font-display:block}
+@font-face{font-family:"Instrument Sans";src:url(/public/fonts/instrument-sans-latin-wdth-normal.woff2);font-weight:400 700;font-stretch:75% 100%;font-display:block}
+:root{--ink:#101314;--paper:#fff;--film:#b9bfc4;--ground:#c3c8cc;--bar:#dfe3e6;--alert:#a3210b;--m:20px;--hit:48px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow:hidden auto;background:var(--film);-webkit-text-size-adjust:100%;scroll-padding:24px 0}
+body{position:relative;min-height:100vh;overflow:clip;color:var(--ink);font:500 1rem/1.45 "Instrument Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;text-wrap:pretty}
+ul,ol{list-style:none}
+a,button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0;text-decoration:none;text-align:inherit}
+button,label,a{cursor:pointer}
+h1,h2,h3,.d{font-family:Anybody,sans-serif;font-weight:750;font-stretch:112%;letter-spacing:-.005em;line-height:1.08;text-wrap-style:balance}
+/* The titles of the whole shop: tall, narrow, heavy. .d stays wide, for prices and numbers. */
+h1,h2,h3{font-weight:900;font-stretch:66%;letter-spacing:0;line-height:1;text-transform:uppercase}
+@media (prefers-reduced-motion:no-preference){main h1:not(.sr){animation:title .55s cubic-bezier(.2,.8,.2,1)}}@keyframes title{from{opacity:0;scale:.7 1}}
+[hidden]{display:none!important}
+.nb{white-space:nowrap}
+.note{font-size:.875rem;line-height:1.42}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:8px 26px;font:800 1.0625rem/1.1 Anybody;font-stretch:108%;text-align:center;clip-path:var(--saw)}
+.link{display:inline-flex;align-items:center;min-height:var(--hit);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}
+.act:focus-visible{clip-path:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.plate,.cut{position:absolute;display:block;max-width:none;pointer-events:none}
+.stage{position:relative}
+.back{position:absolute;left:0;width:100%;top:0;overflow:hidden;z-index:-1}
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:calc(100% - 40px);overflow:auto;border:0;color:var(--ink);background:var(--bar);padding:34px var(--m) 28px;-webkit-mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/26px 100%;mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/26px 100%}
+dialog::backdrop{background:#10131466}
+dialog h2{font-size:1.6875rem}dialog p,dialog dl{margin-top:8px;font-size:.9375rem}dialog .cols{display:grid;gap:18px}dialog .close{margin-top:14px}
+dialog dl{display:grid;grid-template-columns:1fr auto;gap:2px 20px}dialog dd{font-weight:600;text-align:right}
+/* What a card is worth: a paper tag that hangs over its lower edge. */
+.tag{position:absolute;z-index:2;left:50%;bottom:-12px;translate:-50% 0;pointer-events:none;filter:drop-shadow(0 1px 0 #10131466) drop-shadow(0 5px 6px #10131459)}
+.tag b{display:block;padding:8px 13px 7px;background:linear-gradient(100deg,#fff 30%,#dde2e6 46%,#fff 58%);color:var(--ink);font:850 1rem/1 Anybody;font-stretch:104%;white-space:nowrap;clip-path:var(--nick)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:43.75em) and (min-height:31.26em){:root{--m:40px}header.top{position:fixed;left:0;right:0;top:0}}
+@media (min-width:43.75em) and (min-height:31.26em){dialog{padding:52px 40px 44px}dialog .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}dialog p,dialog dl{font-size:1rem}dialog h2{font-size:1.8563rem}}
+.tab header.top{position:sticky}

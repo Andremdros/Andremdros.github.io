@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="stylesheet" href="/kv.css"><title>Minhas cartas</title><style>
+:root{--hz:59svh;--w:max(100vw,calc(var(--hz)/var(--f)),calc((100svh - var(--hz))/var(--g)))}
+main{position:absolute;left:var(--m);right:var(--m);bottom:calc(1.25rem + var(--navh));text-align:center}main .act{width:100%;margin-top:1.25rem}h1{max-width:20rem;margin:0 auto}
+body{display:flow-root}
+@media (max-height:31.25em) and (orientation:landscape){:root{--hz:45svh}main{right:auto;width:50%;text-align:left;bottom:1rem}h1{margin:0}main .act{width:auto}}
+@media (min-width:43.75em) and (min-height:31.3em){:root{--hz:71.2svh}main{text-align:left;right:auto;width:min(46rem,52vw);bottom:2.75rem}h1{font-size:clamp(3.0375rem,4.86vw,4.3875rem);max-width:none;margin:0}main .act{width:auto}main>div{justify-content:flex-start!important}}
+@media (max-width:17.5em){main{position:relative;left:0;right:0;bottom:0;padding:1.5rem var(--m) 1.75rem}h1{font-size:min(2.025rem,16.2vw)}}
+</style><body>
+<main id="main"><h1>Sua primeira carta entra por aqui</h1><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 1.5rem"><a class="act" href="/pacotes.html">Escolher um pacote</a><a class="link" href="/escanear.html">Escanear uma carta</a></div></main>
+<script type="module">import { plate, nav, ready } from '/kv.js'
+document.body.insertAdjacentHTML('afterbegin', nav(1)); document.body.prepend(plate('empty', 640, 500)); await ready()</script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="stylesheet" href="/kv.css"><link rel="stylesheet" href="/form.css"><link rel="stylesheet" href="/account.css"><title>Escanear carta</title><style>
+[hidden]{display:none!important}
+@media (max-width:68.74em),(max-height:31.29em){main{display:flex;flex-direction:column}.left{display:contents}.right{order:1}.lead~*{order:2}main:has(.view:not([hidden])) .lead{display:none}}
+.view{position:relative;width:min(100%,24rem,40svh);margin:1.25rem auto 0;aspect-ratio:3/4;overflow:hidden;background:var(--ink)}
+.view video,.view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.view svg{position:absolute;inset:0;width:100%;height:100%}.view.whole canvas{object-fit:contain}.view.whole svg{display:none}.view .mask{fill:#101314a6}.view .line{fill:none;stroke:#fff;stroke-width:1.2}
+.state{min-height:1.5rem;margin-top:.875rem;font-weight:600}.go{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;margin-top:1rem}
+.got{display:grid;grid-template-columns:8.5rem 1fr;gap:0 1.25rem;align-items:end;margin-top:1.5rem;max-width:36rem}#name:focus{outline:none;box-shadow:none}.got h2{font-size:2.025rem;overflow-wrap:anywhere}.got .go{grid-column:1/-1}
+.got img{width:100%;border-radius:5px;box-shadow:0 1px 2px #10131477}
+.more{margin-top:1.75rem}.more h2{font-size:1.4344rem}.few{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.625rem}.few button{width:4.875rem;text-align:left;font-size:.8125rem;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.few img{display:block;width:100%;border-radius:4px;margin-bottom:.3rem;box-shadow:0 1px 2px #10131477}
+.show{display:none}.hand{margin-top:2rem;max-width:26rem}
+@media (min-width:68.75em) and (min-height:31.3em){.split{grid-template-columns:minmax(0,34rem) minmax(0,28rem);justify-content:space-between}.view{margin-top:0;width:min(100%,28rem,calc(75svh - 8rem))}.right{grid-column:2;grid-row:1}.show{display:block;width:19rem;margin:1rem auto 0;--mir:16%;transform:perspective(1300px) rotateY(-12deg)}.right:has(.view:not([hidden])) .show{display:none}.got{grid-template-columns:12rem 1fr}.few button{width:5.75rem}}
+</style><body>
+<main id="main" class="split"><div class="left"><h1>Escanear carta</h1><p class="lead">Aponte a câmera para uma carta sua. O Rasgou reconhece e guarda na coleção.</p>
+<div class="go start"><button type="button" class="act" id="cam">Abrir a câmera</button><button type="button" class="link" id="pic">Usar uma foto</button><input id="file" type="file" accept="image/*" capture="environment" hidden></div>
+<p class="state" role="status" aria-live="polite"></p>
+<section class="got" hidden aria-labelledby="name"><img alt=""><div><h2 id="name" tabindex="-1"></h2><p class="small where"></p></div><div class="go"></div></section>
+<section class="more" hidden><h2>Não é esta?</h2><div class="few" id="near"></div></section>
+<section class="hand"><div class="field"><input id="find" type="search" placeholder=" " autocomplete="off" enterkeyhint="search"><label for="find">Procurar pelo nome ou número</label></div><div class="few" id="hits"></div><p class="small" id="none" role="status"></p></section>
+<p class="small" style="margin-top:1.5rem">A foto não sai deste aparelho. O catálogo tem <span id="many"></span>.</p></div>
+<div class="right"><div class="show" aria-hidden="true"></div><div class="view" hidden><video playsinline muted></video><canvas hidden></canvas><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="mask" fill-rule="evenodd"/><rect class="line" rx="7"/></svg></div></div></main>
+<script type="module">
+import { $, plate, nav, ready, stand, card } from '/kv.js'
+import { scan, unscan, me, esc } from '/account.js'
+document.body.insertAdjacentHTML('afterbegin', nav(0)); document.body.prepend(plate('shelf', 780, 660)); $('.show').innerHTML = `<div class="stand">${stand(card('me06-058'), '')}</div>`
+const FRAME = .8, CARD = 63 / 88, video = $('video'), still = $('canvas'), view = $('.view'), state = $('.state'), got = $('.got'), more = $('.more'), file = $('#file')
+const gh = 400 * FRAME, gw = gh * CARD, gx = (300 - gw) / 2, gy = (400 - gh) / 2; $('.mask').setAttribute('d', `M0 0H300V400H0ZM${gx} ${gy}h${gw}v${gh}h${-gw}z`); for (const [k, v] of Object.entries({ x: gx, y: gy, width: gw, height: gh })) $('.line').setAttribute(k, v)
+const lib = await (await fetch('/public/lib/all.json')).json(), pad = (n) => String(n).padStart(3, '0'), norm = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const all = Object.entries(lib).flatMap(([s, o]) => o.cards.map(([n, name]) => ({ id: `${s}-${pad(n)}`, n: pad(n), name, set: o.name, of: o.official }))), by = new Map(all.map((c) => [c.id, c])), names = Object.values(lib).filter((o) => !o.guest).map((o) => o.name), others = Object.values(lib).filter((o) => o.guest).reduce((n, o) => n + o.cards.length, 0)
+$('#many').textContent = `${all.length - others} cartas de ${names.slice(0, -1).join(', ')} e ${names.at(-1)}, mais ${others} de outras coleções`
+const worker = new Worker('/scan-worker.js', { type: 'module' }); let turn = 0, stream = null, busy = false, twice = '', timer = 0, answer = null
+const broken = () => { busy = false; answer?.(null); say('O leitor não carregou. Procure a carta pelo nome.') }
+worker.onmessage = ({ data }) => { if (data.fail) { broken(); return } if (data.turn === turn) { busy = false; answer?.(data) } }; worker.onerror = broken
+const say = (t) => { state.textContent = t }
+const shrink = (src, w, h) => { const out = []; let from = src, fw = w, fh = h; for (const H of [480, 240, 120, 60, 30]) { const W = Math.max(8, Math.round(w / h * H)); while (fh > H * 2) { const c = new OffscreenCanvas(Math.ceil(fw / 2), Math.ceil(fh / 2)); c.getContext('2d').drawImage(from, 0, 0, c.width, c.height); from = c; fw = c.width; fh = c.height } const c = new OffscreenCanvas(W, H), x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(from, 0, 0, W, H); const d = x.getImageData(0, 0, W, H); out.push({ data: d.data, width: W, height: H }); from = c; fw = W; fh = H } return out }
+const ask = (src, w, h, guide) => new Promise((done) => { busy = true; answer = done; worker.postMessage({ turn: ++turn, levels: shrink(src, w, h), guide }) })
+const freeze = (src, w, h) => { still.width = w; still.height = h; still.getContext('2d').drawImage(src, 0, 0, w, h); still.hidden = false; view.hidden = false; view.classList.toggle('whole', !camera) }
+const frame = () => { const w = video.videoWidth, h = video.videoHeight, cw = Math.min(w, h * .75), ch = cw / .75, c = new OffscreenCanvas(Math.round(cw), Math.round(ch)); c.getContext('2d').drawImage(video, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, c.width, c.height); return c }
+const guide = { cx: 180, cy: 240, h: 480 * FRAME }
+const clean = () => { got.hidden = more.hidden = true; twice = '' }
+const stop = () => { clearInterval(timer); for (const t of stream?.getTracks() ?? []) t.stop(); stream = null; video.srcObject = null }
+const thumbs = (l) => l.map((c) => `<button type="button" data-id="${c.id}" aria-label="${esc(c.name)}, ${c.n}, ${c.set}"><img src="/public/lib/${c.id}.webp" alt="">${esc(c.name)}<br>${c.n}</button>`).join('')
+const offer = (id, near = []) => { const c = by.get(id); got.hidden = false; $('.got img').src = `/public/lib/${id}.webp`; $('#name').textContent = c.name; $('.where').textContent = `${c.n} de ${pad(c.of)}, ${c.set}`
+  $('.got .go').innerHTML = '<button type="button" class="act" id="add">Guardar na coleção</button><button type="button" class="link" id="again">Escanear outra</button>'; more.hidden = !near.length; $('#near').innerHTML = thumbs(near.map((x) => by.get(x)))
+  $('#again').onclick = restart; $('#add').onclick = () => { scan(id); more.hidden = true; $('#find').value = ''; hits(); say(''); say(`${c.name} entrou na sua coleção.`); $('.got .go').innerHTML = `<button type="button" class="act" id="again">Escanear outra</button><a class="link" href="/collection.html?sel=${id}">Ver minhas cartas</a><button type="button" class="link" id="undo">Desfazer</button>${me() ? '' : '<a class="link" href="/entrar.html?nova&para=collection">Cadastrar</a>'}`; $('#again').onclick = restart; $('#undo').onclick = () => { unscan(id); say(`${c.name} saiu da coleção.`); offer(id) }; $('#again').focus() }
+  $('#name').focus({ preventScroll: true }); if (got.getBoundingClientRect().bottom > innerHeight) got.scrollIntoView({ block: 'end' }) }
+const show = (r) => { if (!r) return; $('.start').hidden = !r.known; if (r.known) { say(r.sure ? 'Confira se é esta.' : 'Parece esta. Confira o nome e o número.'); offer(r.found[0].id, r.found.slice(1).map((x) => x.id)); $('.start').hidden = true } else { say('Não reconheci esta carta. Tente com mais luz e sem reflexo, ou procure pelo nome.'); $('.start').hidden = false; $('#cam').textContent = 'Tentar de novo' } }
+const take = async () => { if (!stream || !video.videoWidth) return; clearInterval(timer); const c = frame(); freeze(c, c.width, c.height); stop(); say('Procurando no catálogo.'); $('.start').hidden = true; show(await ask(c, c.width, c.height, guide)) }
+const watch = () => { timer = setInterval(async () => { if (busy || !video.videoWidth || document.hidden) return; const c = frame(), r = await ask(c, c.width, c.height, guide); if (!stream || !r) return; if (!r.sure) { twice = ''; return } if (twice !== r.found[0].id) { twice = r.found[0].id; return } freeze(c, c.width, c.height); stop(); show(r) }, 350) }
+const restart = () => { clean(); $('.start').hidden = false; still.hidden = true; $('#cam').textContent = 'Abrir a câmera'; if (camera) open(); else { view.hidden = true; say(''); $('#pic').focus() } }
+let camera = false
+const open = async () => { if (stream) { take(); return } clean(); still.hidden = true; if (!navigator.mediaDevices?.getUserMedia) { file.click(); return }
+  try { say('Permita o uso da câmera.'); stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 960 } } }) } catch (e) { camera = false; view.hidden = true; say(e.name === 'NotAllowedError' ? 'A câmera está bloqueada. Libere no navegador, ou use uma foto.' : 'Não encontrei uma câmera. Use uma foto.'); return }
+  camera = true; view.classList.remove('whole'); view.hidden = false; video.srcObject = stream; await video.play(); say('Encaixe a carta na moldura.'); $('#cam').textContent = 'Ler esta carta'; scrollTo({ top: 0 }); watch() }
+$('#cam').addEventListener('click', open); $('#pic').addEventListener('click', () => { stop(); file.click() })
+file.addEventListener('change', async () => { const f = file.files[0]; file.value = ''; if (!f) return; stop(); camera = false; clean(); let b; try { b = await createImageBitmap(f) } catch { say('Não consegui abrir esta foto. Use uma imagem JPG ou PNG.'); return } view.hidden = false; freeze(b, b.width, b.height); say('Procurando no catálogo.'); $('.start').hidden = true; show(await ask(b, b.width, b.height, null)) })
+const hits = () => { const k = norm($('#find').value.trim()), l = k ? all.filter((c) => norm(c.name).includes(k) || c.n === k.padStart(3, '0')) : []; $('#hits').innerHTML = thumbs(l.slice(0, 12)); $('#none').textContent = !k ? '' : !l.length ? 'Nenhuma carta do catálogo com esse nome ou número.' : l.length > 12 ? `Mostrando 12 de ${l.length}. Escreva mais do nome.` : '' }
+$('#find').addEventListener('input', hits); for (const s of ['#near', '#hits']) $(s).addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; stop(); if (!still.width || still.hidden) view.hidden = true; $('.start').hidden = true; say('Confira se é esta.'); offer(b.dataset.id) })
+addEventListener('pagehide', stop); await ready()
+</script></body></html>

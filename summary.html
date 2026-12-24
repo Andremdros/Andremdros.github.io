@@ -1,0 +1,4 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Minhas cartas</title><script>
+// The end of an opening is now on the opening itself. Old links go to the order, or to the collection.
+const n = new URLSearchParams(location.search).get('pedido'); location.replace(n ? `/pedido.html?pedido=${encodeURIComponent(n)}` : '/collection.html')
+</script><a href="/collection.html">Minhas cartas</a></html>

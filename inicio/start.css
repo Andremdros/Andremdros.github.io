@@ -1,0 +1,136 @@
+/* The start page in motion: what moves, what is played, and the row of the seven. */
+.bits,.mon-fly{position:fixed;z-index:60;pointer-events:none}.bits{inset:0;width:100%;height:100%}.mon-fly{height:auto;will-change:transform;filter:drop-shadow(0 12px 16px #10131466)}
+.w{display:inline-block;overflow:hidden;padding:.12em .06em .14em;margin:-.12em -.06em -.14em;vertical-align:top}.w>span{display:inline-block;transform-origin:0 100%}
+.js .hero h1:not(.said),.js main h2:not(.said):not(.packs-list *){visibility:hidden}
+.mon{position:absolute;display:block;padding:0;border:0;background:none;aspect-ratio:var(--ar);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.mon-pic{position:absolute;left:-7%;top:-7%;width:114%;height:114%;pointer-events:none}
+main .tip{position:absolute;z-index:6;padding:9px 14px 8px;background:#fff;color:var(--ink);font:800 .9375rem/1 Anybody;font-stretch:104%;white-space:nowrap;clip-path:var(--nick);pointer-events:none;transition:opacity .25s}main .tip[data-off]{opacity:0}
+.verdict{min-height:1.5em;margin-top:30px!important;font:800 1.125rem/1.3 Anybody!important;font-stretch:108%;text-align:center;max-width:none!important}
+/* the hero */
+.hero{overflow:clip;overflow-clip-margin:90px}.hero>*{position:relative;z-index:2}.leaves{position:absolute!important;z-index:1!important;inset:-80px 0 0;width:100%;height:calc(100% + 80px);pointer-events:none}
+.trio button{display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.trio .pk{transform-origin:50% 92%}
+.sky-mon{position:absolute;z-index:94!important;left:0;top:0;width:min(calc(var(--ph)*.72),70vw);will-change:transform}
+/* Only its head and chest take a touch, so the packs it floats over stay free. */
+.sky-mon{pointer-events:none}.sky-mon::before{content:"";position:absolute;inset:28% 46% 22% 6%;pointer-events:auto}
+.hero .mid .stick{animation:none}
+
+/* the two films */
+.reel{position:relative;overflow:hidden;background:#101314}.reel img,.reel video,.reel canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.reel video{opacity:0}.reel video[data-on]{opacity:1}.melt{opacity:0;pointer-events:none}
+.grab{position:absolute;z-index:4;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.grab:active{cursor:grabbing}.grab[hidden]{display:none}
+.hit{position:absolute;z-index:4;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.hit:focus-visible{outline:3px solid #fff}
+.film{color:#fff}.film h2{font-size:min(2.75rem,11.4vw)}.film .txt{position:relative;z-index:5;margin-top:-26%;padding:0 var(--m) 46px}.film .txt p{margin-top:12px;font-size:1.0625rem;line-height:1.4;font-weight:600;max-width:26rem}.film .txt .tiny{font-size:.875rem;margin-top:10px}
+.film .key{margin-top:20px}:is(.film,.arena) .key:focus-visible{outline-color:#fff}
+.reel{aspect-ratio:39/64;-webkit-mask:linear-gradient(#000 70%,#0000 97%);mask:linear-gradient(#000 70%,#0000 97%)}
+.tear .tip{left:26%;top:13.5%}.tear .tip::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--ink);transform-origin:0 50%;animation:draw 2.4s cubic-bezier(.6,0,.2,1) infinite}@keyframes draw{0%,15%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+.tear .hit{left:22%;top:4%;width:60%;height:38%}.tear .tip.on{left:64%;top:44%;animation:nudge 1.8s ease-in-out infinite}.tear .tip.on::after{content:none}.rare .hit{left:22%;top:0;width:56%;height:42%}.rare .tip{left:62%;top:29%;translate:none;animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(-7px)}}
+/* which one is worth more */
+.pair{position:relative;display:flex;justify-content:center;gap:7vw;perspective:1200px}
+.flip{position:relative;flex:0 0 41%;padding:0;border:0;background:none;aspect-ratio:600/825;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.flip .turn{position:absolute;inset:0;transform-style:preserve-3d}.flip .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4.6%/3.3%;overflow:hidden;box-shadow:0 0 0 .5px #10131440,0 20px 24px -14px #101314a6}.flip .f img{display:block;width:100%;height:100%;object-fit:cover}.flip .b{transform:rotateY(180deg)}.flip .f::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#fff0 38%,#ffffff70 49%,#fff0 60%) calc(120% - var(--s,0)*140%) 0/220% 100%;mix-blend-mode:screen}
+.flip .tag{position:absolute;z-index:3;left:50%;bottom:-13px;translate:-50% 0;transform:translateZ(24px)}.flip .tag b{display:block;padding:9px 13px 8px;background:#fff;color:var(--ink);font:850 1.125rem/1 Anybody;font-stretch:104%;white-space:nowrap;clip-path:var(--nick)}
+.flip[data-q] .tag{animation:nudge 1.5s ease-in-out infinite;translate:-50% 0}.flip+.flip[data-q] .tag{animation-delay:-.75s}
+.flip:disabled{cursor:default}.flip:focus-visible,.trio button:focus-visible,.one:focus-visible,.mon:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.pair .mon,.four .mon,.last .one .mon{z-index:5;pointer-events:none}
+/* someone behind the packs */
+.shelf .under{margin-top:8px}.shelf ul{padding-top:74px!important}.shelf li{position:relative}.shelf li a{position:relative;z-index:1}.shelf .mon{z-index:0;width:92%;left:4%;top:0}
+/* the round of four */
+.table{position:relative}.four{position:relative;display:flex;justify-content:center;gap:2.6%;padding:54px 0 0;perspective:1200px}.four .flip{flex:0 0 22.5%}.four .tag b{padding:7px 9px 6px;font-size:.8125rem}.four .you{position:absolute;z-index:4;left:50%;top:-34px;translate:-50% 0;padding:7px 10px 6px;background:#fff;color:var(--ink);font:800 .75rem/1 Anybody;clip-path:var(--nick)}
+.four .flip:focus-visible{outline-color:#fff}.arena .table{margin-bottom:22px}.arena .verdict{margin-top:30px!important}.arena p+p{margin-top:8px}
+/* the gift, and the row of the seven */
+.last .one{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.last .one .pk{z-index:2;transform-origin:50% 96%}.last .one .stick{z-index:3}.last .one{margin-top:min(26vw,96px)!important}.last .one .mon{z-index:1;width:104%;left:-2%}
+.album{width:100%;margin-top:44px}.album h3{font:800 1.125rem/1.25 Anybody;font-stretch:112%}.album ul{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 4%;max-width:26rem;margin:22px auto 0}.album li{flex:0 0 21%;text-align:center}.album li>*{display:block;width:100%;color:inherit;text-decoration:none;font:600 .8125rem/1.25 "Instrument Sans";background:none;border:0;padding:0;cursor:pointer}
+.album .spot{position:relative;display:block;height:74px;margin-bottom:8px}.album .spot .mon{left:50%;bottom:0;top:auto;translate:-50% 0;width:auto;height:100%;max-width:100%}.album li:not(.on) .mon-pic{filter:brightness(0) opacity(.8)}.album b{display:block;font:750 .8125rem/1.2 Anybody;font-stretch:88%}.album small{display:block;margin-top:2px;font-size:.75rem;letter-spacing:-.01em}
+.hunt{--h:46px;position:fixed;z-index:8;inset:auto 0 calc(var(--navh) - 10px);display:flex;align-items:center;justify-content:center;gap:14px;height:calc(var(--h) + 10px);padding:6px 12px 10px;border:0;background:var(--ink);color:#fff;font:800 .9375rem/1 Anybody;-webkit-mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/16px 100%;mask:conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/16px 100%;cursor:pointer;white-space:nowrap}.hunt-row{display:flex;gap:4px}.hunt i{display:grid;grid-template:100%/100%;place-items:center;width:25px;height:28px}.hunt i img{width:100%;height:100%;min-height:0;object-fit:contain;filter:brightness(0) invert(1) opacity(.28);transition:filter .3s}.hunt i.on{background:#dfe3e6;clip-path:var(--nick)}.hunt i.on img{filter:none;width:88%}.hunt b{min-width:4.6em;text-align:left}
+.hunt[data-away]{visibility:hidden}
+.hunting .foot{padding-bottom:64px}html.hunting{scroll-padding-bottom:calc(var(--navh) + 60px)}
+@media (max-width:22em){.hunt i{width:20px}.hunt{gap:8px;font-size:.8125rem}.four .tag b{font-size:.6875rem;padding:6px 7px 5px}}
+@media (max-width:43.74em){.value .duel{margin:6px 0 30px}.verdict{min-height:2.6em}}
+@media (min-width:43.75em){.verdict{margin-top:38px!important;font-size:1.375rem!important}
+.film{min-height:min(53vw,52rem);display:grid;align-items:center;overflow:hidden}.film .txt{margin:0;padding:60px var(--m)}.film h2{font-size:clamp(3rem,5vw,5rem)}.film .txt p{font-size:1.1875rem}.film .key{margin-top:26px}
+.reel{position:absolute;top:50%;translate:0 -50%;aspect-ratio:144/76;-webkit-mask:none;mask:none}
+.tear .reel{width:116%;left:-15%}.tear .txt{justify-self:end;width:41%}.rare .reel{width:112%;left:0}.rare .txt{width:41%}
+.film::before{content:"";position:absolute;z-index:3;inset:0;pointer-events:none}.tear::before{background:linear-gradient(90deg,#0000 50%,#101314c7 72%)}.rare::before{background:linear-gradient(270deg,#0000 52%,#101314d1 82%)}
+.tear .tip{left:44%;top:11%}.tear .hit{left:39%;top:0;width:22%;height:40%}.tear .tip.on{left:23%;top:15%}.rare .hit{left:37%;top:0;width:26%;height:44%}.rare .tip{left:58%;top:24%;translate:none}
+.arena{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important}.pair{gap:3vw}.flip{flex-basis:38%}.four{padding-top:64px}.four .tag b{font-size:clamp(.75rem,1.15vw,1.0625rem)}.shelf ul{padding-top:104px!important}.arena .table{margin:0}.arena .verdict{margin-top:44px!important}.last .one{margin-top:120px!important}
+.last .one .stick{z-index:3}.album{margin-top:60px}.album h3{font-size:1.5rem}.album ul{flex-wrap:nowrap;max-width:78rem;gap:2%;align-items:flex-end}.album li{flex:1 1 0;min-width:0}.album .spot{height:min(11vw,9.5rem)}.album b{font-size:1rem;font-stretch:100%}.album small{font-size:.875rem}
+.hunt{--h:52px;bottom:var(--navh);height:var(--h);padding-bottom:2px;font-size:1rem}.hunt i{width:34px;height:36px}}
+@media (min-width:43.75em) and (max-width:68.74em){.tear .reel,.rare .reel{width:150%}.tear .reel{left:-46%}.rare .reel{left:-6%}.film{min-height:78vw}.film .txt{width:44%}}
+@media (min-width:68.75em) and (min-height:31.26em){.hero{grid-template-rows:1fr auto auto auto auto 1fr!important}.trio{grid-row:1/7!important}.leaves{grid-area:1/1/-1/-1}}
+@media (prefers-reduced-motion:reduce){.tip,.flip .tag{animation:none!important}}
+
+/* a button is a thick key of yellow foil: a face over its own side. It sinks when pressed and stays down while it works. */
+.key{--d:9px;position:relative;z-index:0;display:block;width:100%;max-width:26rem;padding:0 0 var(--d);border:0;background:none;color:var(--ink);font:850 1.1875rem/1.1 Anybody;font-stretch:112%;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.key::before{content:"";position:absolute;inset:var(--d) 0 0;background:linear-gradient(#a86e00,#7d4f00);clip-path:var(--saw)}
+.key::after{content:"";position:absolute;z-index:-1;left:1%;right:1%;bottom:-13px;height:24px;background:radial-gradient(closest-side,rgb(16 19 20/.42),#0000)}
+.cap{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 26px;overflow:hidden;clip-path:var(--saw);transition:transform .16s cubic-bezier(.3,1.8,.5,1);background:repeating-linear-gradient(90deg,rgb(130 84 0/.34) 0 2px,#0000 2px 5px) 0 0/20px 100% no-repeat,repeating-linear-gradient(90deg,rgb(130 84 0/.34) 0 2px,#0000 2px 5px) 100% 0/20px 100% no-repeat,linear-gradient(#fff3a8,#ffd91f 9%,#ffcb05 58%,#f3b200 92%,#ffe066)}
+.cap::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,#0000,rgb(255 255 255/.85) 45% 55%,#0000);transform:translateX(-120%);animation:sheen 4.2s 1.6s ease-in-out infinite}@keyframes sheen{0%,62%{transform:translateX(-120%)}100%{transform:translateX(420%)}}
+@media (hover:hover){.key:hover .cap{transform:translateY(-3px)}}
+.key:active .cap,.key:disabled .cap{transform:translateY(calc(var(--d) - 2px));transition-duration:.05s}.key:disabled{cursor:default}.key:disabled .cap{filter:brightness(.82) saturate(.8)}.key:disabled .cap::after{animation:none}
+.key:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+/* the sign-up key carries the gift, which stands out of it and hops */
+.gift{--d:11px}.gift .cap{min-height:80px;padding:9px 26px 9px min(84px,24vw);justify-content:flex-start;text-align:left;font-size:1rem}.gift .cap b{display:block;margin-top:3px;font-size:min(1.5rem,5.3vw);font-weight:900;white-space:nowrap}
+.gift>.pk{position:absolute;z-index:1;left:min(28px,7vw);bottom:calc(var(--d) + 8px);width:min(48px,13vw);transform-origin:50% 100%;rotate:-8deg;pointer-events:none;transition:translate .16s cubic-bezier(.3,1.8,.5,1);animation:hop 2.8s 2s infinite}@keyframes hop{0%,58%,100%{transform:none}64%{transform:scale(1.08,.88)}74%{transform:translateY(-13px) rotate(9deg) scale(.97,1.05)}84%{transform:scale(1.07,.92)}91%{transform:translateY(-3px)}}
+@media (hover:hover){.gift:hover>.pk{translate:0 -6px}}.gift:active>.pk{translate:0 9px;transition-duration:.05s}
+.go .link{margin-top:12px}.shelf>.key{width:calc(100% - 2*var(--m))}
+@media (min-width:43.75em){.key{width:max-content;min-width:18rem}.shelf>.key{width:max-content}.gift{min-width:25rem}.gift .cap{min-height:88px;padding-left:104px}.gift .cap b{font-size:1.4375rem}.gift>.pk{left:34px;width:52px}}
+@media (prefers-reduced-motion:reduce){.cap::after,.gift>.pk{animation:none}}
+/* the gift torn open: the card comes out of the pack and stands in its place, and the other packs step back */
+.mid .tip{left:50%;top:27%;translate:-50% 0;animation:nudge 1.8s ease-in-out infinite}
+.mid>.pk{z-index:2}.mid .stick{z-index:4}
+.pull{position:absolute;z-index:1;left:50%;bottom:0;width:128%;margin-left:-64%;aspect-ratio:600/825;perspective:900px;display:block}.pull .turn{position:absolute;inset:0;transform-style:preserve-3d}.pull .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.pull .f.b{transform:rotateY(180deg)}.pull .f img{display:block;width:100%;height:100%;border-radius:4.6%/3.4%;box-shadow:0 14px 26px -8px rgb(16 19 20/.5)}
+.pull .tag{position:absolute;left:50%;bottom:-14px;translate:-50% 0;z-index:3}.pull .tag b{font-size:1.25rem;padding:10px 16px 9px}
+.got .pull{z-index:4}.got>.pk{visibility:hidden}
+.hero .say b{font-weight:800}.last .one .pk.card{width:100%}
+.gift>.pk.card,.last .one .pk.card{display:block;aspect-ratio:600/825;border-radius:4.6%/3.4%;box-shadow:0 4px 8px -2px rgb(16 19 20/.5)}
+@media (prefers-reduced-motion:reduce){.mid .tip{animation:none}}
+@media (max-width:22em){.mid .tip{font-size:.75rem;padding:7px 10px 6px}.gift .cap{padding-right:16px}.gift .cap b{font-size:1rem}}
+
+/* the pack alone on the screen */
+.stage{position:fixed;inset:0;width:100%;height:100%;max-height:none;margin:0;padding:0;overflow:hidden;background:none;-webkit-mask:none;mask:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;animation:none;translate:none;transform:none}.stage:active{cursor:grabbing}.stage::backdrop{background:none}html:has(.stage[open]){overflow:hidden}
+.stage>*,.stage .sky>*{position:absolute}.stage .sky,.stage .ink,.stage .sky>*{inset:0;width:100%;height:100%}.stage .sky{overflow:hidden;background:#aebf96}.stage .sky .room{will-change:transform}.stage .sky i,.stage .sky s,.stage .dim,.stage .aura{will-change:opacity}.stage.warm{display:block;opacity:.001;pointer-events:none;z-index:-1}html.staged body>:not(.stage,.bits,script){visibility:hidden}
+/* the last layer is the dusk that falls when the card comes out */
+.stage .sky i{background:radial-gradient(46% 38% at 50% 44%,#fff,#f3ffc9b0 40%,#d5f56a00 100%)}.stage .sky s{opacity:0;background:radial-gradient(62% 52% at 50% 48%,#a9e61900,#3f7d00b0 62%,#16330a 100%)}
+.stage .near{z-index:2;inset:0;pointer-events:none}.stage .near canvas{width:100%;height:100%}
+.stage .hand{z-index:4;left:0;top:0;aspect-ratio:70/76;opacity:0;pointer-events:none;transform-origin:34% 6%;margin:0;translate:-34% -6%;will-change:transform}.hand svg{position:absolute;inset:0;overflow:visible;filter:drop-shadow(0 7px 5px rgb(16 30 0/.45))}.hand path{fill:#fff;stroke:#101314;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}.hand .fold{fill:none;stroke-width:2.6}
+.hand i{position:absolute;left:34%;top:6%;width:62%;aspect-ratio:1;translate:-50% -50%;border:4px solid #fff;border-radius:50%;background:rgb(255 255 255/.35);opacity:var(--press,0);scale:calc(1.5 - .5*var(--press,0))}
+.stage .how{z-index:4;left:50%;translate:-50% 0;margin:0;padding:12px 20px;background:#101314;color:#fff;font:800 1.0625rem/1 Anybody;font-stretch:104%;white-space:nowrap;clip-path:var(--saw);pointer-events:none;opacity:0}
+.stage .ink{z-index:2;pointer-events:none}.stage .grip{z-index:3;padding:0;border:0;background:none;cursor:inherit;touch-action:none;-webkit-tap-highlight-color:transparent}.stage .grip:focus-visible{outline:3px solid var(--ink);outline-offset:10px;box-shadow:none}.stage .grip:focus:not(:focus-visible){outline:0}
+.stage .shut{z-index:5;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));width:48px;height:48px;padding:13px;border:0;background:none;cursor:pointer}.stage .shut svg{display:block;width:100%;stroke:var(--ink);stroke-width:3;fill:none}.stage .shut:focus-visible{outline:3px solid var(--ink)}.stage[data-step=out]{cursor:default}.stage[data-step=out] :is(.shut,.grip){pointer-events:none;outline:0}
+.stage .out{z-index:1;aspect-ratio:600/825;perspective:1100px;pointer-events:none}.stage .turn{position:absolute;inset:0;transform-style:preserve-3d}.stage .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.stage .f.b{transform:rotateY(180deg)}.stage .f img{display:block;width:100%;height:100%;border-radius:4.6%/3.4%;box-shadow:0 20px 50px -10px #000}.stage .tag{position:absolute;left:50%;bottom:-20px;translate:-50% 0;z-index:3}.stage .tag b{font-size:1.75rem;padding:13px 22px 12px}
+/* the secret card of the keys */
+.pk.card.dark{overflow:hidden;background:repeating-linear-gradient(135deg,#0000 0 5px,rgb(255 255 255/.05) 5px 6px),linear-gradient(150deg,#2b3134,#0b0d0e 45%,#000);box-shadow:inset 0 0 0 2px #3d464a,0 4px 9px -2px rgb(16 19 20/.7)}.dark b{position:absolute!important;inset:0;display:grid!important;place-items:center;margin:0!important;color:#e9eef0;font:900 1.75rem/1 Anybody!important;text-shadow:0 0 10px #b6ff3c}.dark::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0000 38%,rgb(190 255 90/.55) 50%,#0000 62%);transform:translateX(-110%);animation:sheen2 2.6s ease-in-out infinite}@keyframes sheen2{0%,35%{transform:translateX(-110%)}100%{transform:translateX(110%)}}@media (prefers-reduced-motion:reduce){.dark::after{animation:none}}
+
+/* the gift pack of the hero and the ones around it, softer the farther they are */
+.trio img{-webkit-user-drag:none}.side{display:block;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.side .pk{filter:blur(calc(var(--soft)*var(--ph)*.0028)) saturate(.85)}.side:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.spot .pk{transform-origin:50% 100%}.trio .spot{will-change:transform}.trio .mid{z-index:100}.mid .tip{z-index:6}
+@media (max-width:22em) and (max-height:37em){.mid .tip{top:48%;font-size:.6875rem;padding:6px 8px 5px}}
+/* the pack to open stands out: a light behind it, a shadow under it, and the room out of focus */
+.shop .plate{filter:blur(5px);transform:scale(1.03)}.gift .cap b{font-stretch:92%}
+.trio::before{content:"";position:absolute;z-index:92;pointer-events:none;left:50%;bottom:calc(var(--ph)*-.12);width:calc(var(--ph)*1.25);height:calc(var(--ph)*1.3);translate:-50% 0;background:radial-gradient(closest-side,rgb(255 255 255/.95),rgb(255 255 255/.55) 45%,#0000);transition:opacity .4s}.trio::after{content:"";position:absolute;z-index:93;pointer-events:none;left:50%;bottom:calc(var(--ph)*.005);width:calc(var(--ph)*.62);height:calc(var(--ph)*.09);translate:-50% 0;background:radial-gradient(closest-side,rgb(16 19 20/.5),#0000)}
+.trio:has(.mid:not(.got))::before{background:radial-gradient(closest-side,rgb(236 255 190/.98),rgb(182 240 60/.6) 48%,rgb(150 220 0/0));animation:glow 2.6s ease-in-out infinite}@keyframes glow{50%{scale:1.09;opacity:.8}}
+@media (max-width:43.74em){.hunt[data-hero]{visibility:hidden}}@media (prefers-reduced-motion:reduce){.trio::before{animation:none!important}}
+.hero .say{text-wrap:balance}@media (max-width:22em){.key{font-size:1.0625rem}.gift .cap{font-size:.8125rem;font-stretch:96%;white-space:nowrap}}
+.stage[data-step=out] .grip{visibility:hidden}.trio .got:focus-visible{outline:0;box-shadow:none}.trio .got:focus-visible .f.a img{outline:3px solid var(--ink);outline-offset:4px}
+.pk.card.grey{background:repeating-linear-gradient(135deg,#0000 0 5px,rgb(16 19 20/.06) 5px 6px),linear-gradient(150deg,#d3d8dc,#a4abb1 48%,#8b9298);box-shadow:inset 0 0 0 2px #eef1f3,0 4px 9px -2px rgb(16 19 20/.6)}.grey b{color:#4b5257;text-shadow:0 1px 0 #e9edf0}.grey::after{background:linear-gradient(110deg,#0000 38%,rgb(255 255 255/.8) 50%,#0000 62%)}
+/* the turn of the card: the room goes dark around it, and light comes out from behind it */
+.stage .dim{z-index:3;inset:0;opacity:0;pointer-events:none;background:radial-gradient(70% 56% at 50% 50%,rgb(6 16 0/.5),rgb(4 8 0/.88) 80%)}.stage .aura{position:absolute;inset:-34%;opacity:0;background:radial-gradient(closest-side,#f4ffd0,rgb(190 255 60/.75) 42%,rgb(140 230 0/0))}
+.stage[data-step=flip]{cursor:pointer}.stage[data-step=flip] .grip{z-index:5}.stage[data-step=flip] .shut{pointer-events:none;opacity:0}
+.stage[data-step=in]{cursor:default}.stage[data-step=in] .grip:focus-visible{outline:0}
+@media (min-width:35em) and (max-height:31.25em){.trio .mid .stick{font-size:.625rem;right:-3.4em}.trio .mid .tip{top:56%;font-size:.75rem;padding:6px 9px 5px}}
+/* what to do with the card: both answers stand where the key was */
+.next{display:grid;align-items:start}.next>*{grid-area:1/1;min-width:0}.next [data-off],.next [data-off] *{visibility:hidden}.duo{display:flex;gap:12px;max-width:26rem}.film .duo .key{width:auto;min-width:0;flex:1 1 0;font-size:1.0625rem}.duo .key:last-child{flex-grow:1.5!important}.duo .cap{min-height:68px;padding:8px 22px}.duo b{white-space:nowrap;font-weight:900}
+.pale::before{background:linear-gradient(#7d868c,#565e63)}.pale .cap{background:repeating-linear-gradient(90deg,rgb(16 19 20/.2) 0 2px,#0000 2px 5px) 0 0/20px 100% no-repeat,repeating-linear-gradient(90deg,rgb(16 19 20/.2) 0 2px,#0000 2px 5px) 100% 0/20px 100% no-repeat,linear-gradient(#fff,#eef1f3 9%,#dfe3e6 58%,#c6ccd0 92%,#f4f6f7)}
+.gone{position:fixed;z-index:60;pointer-events:none;border-radius:4.6%/3.3%}.sum{width:max-content;translate:-50% -50%}.sum b{display:block;padding:13px 20px 12px;background:#fff;color:var(--ink);font:900 min(2.25rem,8vw)/1 Anybody;white-space:nowrap;clip-path:var(--nick);font-variant-numeric:tabular-nums}
+/* three packs, and the dearest card of each */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:26rem;margin-top:18px}.packs button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 4px 13px;border:0;background:#ffffff1f;color:#fff;font:800 1rem/1 Anybody;font-stretch:100%;white-space:nowrap;clip-path:var(--nick);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .18s}.packs button>span{display:block;width:44px;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}.packs [aria-pressed=true]{background:#fff;color:var(--ink)}.packs [aria-pressed=true]>span{transform:scale(1.08) rotate(-3deg)}.packs button:focus-visible{outline:3px solid #ffcb05;outline-offset:-5px}@media (hover:hover){.packs [aria-pressed=false]:hover{background:#ffffff38}}
+.film .best{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 12px;max-width:26rem;margin-top:16px}.best span{grid-column:1/-1;font-size:.9375rem}.best b{font:850 1.0625rem/1.1 Anybody;font-stretch:88%}.best strong{justify-self:end;font:900 1.5rem/1 Anybody;font-stretch:88%;color:#ffcb05;white-space:nowrap}.rare .link{border:0;padding:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:pointer;margin-top:10px}.film .link+.tiny{margin-top:0!important}
+.other{position:absolute;z-index:3;inset:0;opacity:0;pointer-events:none;transition:opacity .3s;background:radial-gradient(60% 46% at 50% var(--cy,52%),color-mix(in srgb,var(--c,#888) 78%,#fff0),#0000),repeating-conic-gradient(from 4deg at 50% var(--cy,52%),color-mix(in srgb,var(--d,#888) 34%,#101314) 0 9deg,#101314 9deg 20deg)}.other[data-on]{opacity:1}.other .flip{position:absolute;left:23%;top:24%;width:54%}
+@media (min-width:43.75em){.film .duo .key{font-size:1.1875rem}.packs button{padding:14px 6px 15px;font-size:1.0625rem}.packs button>span{width:52px}.other .flip{left:39%;top:18%;width:22%}}
+@media (max-width:22em){.film .duo .key{font-size:.9375rem}.duo .cap{padding:8px 14px}.packs button{font-size:.875rem}}
+/* on a phone the picture ends sooner here, so the card is still seen while the packs are chosen */
+@media (max-width:43.74em){.rare .reel{aspect-ratio:39/52;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}.rare .reel :is(img.still,video,.melt){object-position:50% 0}.rare .txt{margin-top:-4%}.rare .hit{height:51.7%}.rare .tip{top:35.7%}.other .flip{left:25%;top:39%;width:50%}.other{--cy:64%}.packs button{flex-direction:row;justify-content:center;gap:7px;padding:9px 4px;font-size:.9375rem;font-stretch:84%}.packs button>span{width:34px}}
+@media (max-width:23.4em){.packs button{flex-direction:column;gap:7px;font-size:.875rem}}
+/* on a tablet the text has a narrow column */
+@media (min-width:43.75em){.rare .reel{min-height:101%}}
+@media (min-width:43.75em) and (max-width:68.74em){.duo{flex-direction:column;gap:8px}.film .duo .key{flex:none;font-size:1.0625rem}.duo .cap{min-height:52px;padding:6px 20px}.packs{gap:6px}.packs button{font-size:.8125rem;font-stretch:84%}.packs button>span{width:40px}.film .best{grid-template-columns:1fr}.best strong{justify-self:start}.tear .tip.on{left:56%;top:12%}}
+/* "Resgatar carta" stands in the middle of the key, with the same room at both sides of it for the grey card */
+.won .cap{justify-content:center;padding-inline:min(80px,21vw);text-align:center}.won .cap b{margin-top:0;font-size:min(1.375rem,5vw)}@media (min-width:43.75em){.won .cap{padding-inline:96px}}

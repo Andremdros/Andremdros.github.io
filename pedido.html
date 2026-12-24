@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,viewport-fit=cover"><link rel="stylesheet" href="/kv.css"><title>Pedido</title><style>
+main{position:relative;padding:1.25rem var(--m) 2.5rem;max-width:74rem;margin:0 auto}
+.when{margin-top:.5rem;font-weight:600;line-height:1.4}
+.got{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.125rem .75rem;margin-top:1.5rem}.got.one{grid-template-columns:minmax(0,13rem)}
+.got a,.got .gone{display:block}.got img{display:block;width:100%;aspect-ratio:63/88;border-radius:4.6%/3.3%;box-shadow:0 0 0 .5px #10131444,0 3px 3px -1px #10131480,0 9px 10px -5px #10131480;transition:transform .18s cubic-bezier(.2,.7,.1,1)}
+.got b{display:block;margin-top:.5rem;font:750 .9375rem/1.2 Anybody;font-stretch:94%;white-space:nowrap}.got .gone img{opacity:.42}.got .gone b{font:600 .875rem/1.35 "Instrument Sans"}
+.shut{display:flex;gap:.75rem;margin-top:1.5rem;list-style:none}.shut .pack{flex:0 1 7rem;min-width:0}.shut.one .pack{flex-basis:10rem}
+.do{display:flex;flex-wrap:wrap;align-items:center;column-gap:1.75rem;margin-top:1.75rem}
+@media (hover:hover){.got a:hover img{transform:translateY(-6px)}}
+@media (max-width:43.74em){.do .act{width:100%}}
+@media (min-width:43.75em){main{padding-top:2.5rem}.got{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem 1.125rem}.got b{font-size:1.0625rem}}
+</style><body>
+<main id="main"><h1></h1><p class="when"></p><div class="in"></div><div class="do"></div></main>
+<script type="module">
+import { q, $, plate, nav, ready, gate, mine, pack, many } from '/kv.js'
+import { day, cents, worth, cancel, esc } from '/account.js'
+import { CARD } from '/kv-reveal/cards.js'
+import { NAMES } from '/packs.js'
+import { url } from '/buy.js'
+import { ask } from '/sheet.js'
+const n = +q.get('pedido'), o = mine?.orders.find((o) => o.n === n); if (!o && mine?.orders.length) { location.replace('/orders.html'); await new Promise(() => {}) } await gate(o, 'orders')
+document.body.insertAdjacentHTML('afterbegin', nav(2)); document.body.prepend(plate('shelf', 740, 612))
+const have = new Set(mine.cards.map((c) => c.u)), name = (c) => esc(CARD(c.id)?.name ?? 'Carta'), left = o.cards.filter((c) => have.has(c.u))
+document.title = `Pedido ${n}`; $('h1').textContent = NAMES[o.pack]; $('.when').innerHTML = `Pedido ${n}, ${day(o.at)}. ${many(o.qty, 'pacote')}, ${o.gift ? 'presente' : cents(o.cents)}.${o.opened && left.length > 1 ? `<br>${left.length < o.cards.length ? `As ${left.length} cartas que ficaram valem` : 'As cartas valem'} ${cents(left.reduce((a, c) => a + worth(c), 0))}.` : ''}`
+$('.in').innerHTML = o.opened ? `<ul class="got${o.qty > 1 ? '' : ' one'}">${o.cards.map((c) => { const i = `<img src="/public/cards/${c.id}.webp" alt="${name(c)}">`; return `<li>${have.has(c.u) ? `<a href="/card.html?u=${c.u}">${i}<b>${cents(worth(c))}</b></a>` : `<span class="gone">${i}<b>Vendida</b></span>`}</li>` }).join('')}</ul>` : `<div class="shut${o.qty > 1 ? '' : ' one'}">${pack(o.pack).repeat(o.qty)}</div>`
+$('.do').innerHTML = o.opened ? '<a class="act" href="/collection.html">Ver minhas cartas</a><a class="link" href="/conta.html">Voltar para o Perfil</a>' : `<a class="act" href="${url(n)}">${o.qty > 1 ? `Abrir os ${o.qty} pacotes` : 'Abrir o pacote'}</a>${o.gift ? '' : '<button type="button" class="link" id="undo">Cancelar pedido</button>'}<a class="link" href="/conta.html">Voltar para o Perfil</a>`
+$('#undo')?.addEventListener('click', async () => { if (await ask({ title: 'Cancelar o pedido?', text: `${cents(o.cents)} voltam para o seu saldo na hora.`, yes: 'Cancelar pedido', no: 'Ficar com o pacote' })) { cancel(n); location.replace('/conta.html') } })
+await ready()
+</script></body></html>

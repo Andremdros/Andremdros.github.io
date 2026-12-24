@@ -1,0 +1,21 @@
+import '/header.js'
+// Torn edges, as a clip path: --saw for the buttons, --nick for small things.
+const teeth = (n, d) => { const p = []; for (let i = 0; i <= n * 2; i++) p.push(`calc(100% - ${i % 2 ? 0 : d}px) ${i / (n * 2) * 100}%`); for (let i = n * 2; i >= 0; i--) p.push(`${i % 2 ? 0 : d}px ${i / (n * 2) * 100}%`); return `polygon(${p.join(',')})` }
+document.documentElement.style.setProperty('--saw', teeth(7, 7)); document.documentElement.style.setProperty('--nick', teeth(5, 4))
+export const q = new URLSearchParams(location.search), $ = (s, e = document) => e.querySelector(s)
+export const cuts = await (await fetch('/public/shop/cuts.json')).json()
+import { PACKS, NAMES } from '/packs.js'
+export { PACKS, NAMES }
+export { cents as money } from '/account.js'
+const from = document.documentElement.dataset.desk ?? '43.75em', desk = matchMedia(from.includes('(') ? from : `(min-width:${from}) and (min-height:31.26em)`), tab = matchMedia('(min-width:43.75em) and (min-height:31.26em)'), wide = matchMedia('(min-width:35em) and (max-height:31.25em)'), big = matchMedia('(max-width:18em)'), tiny = matchMedia('(max-height:37em)'), short = matchMedia('(max-height:46em)')
+export const mode = () => desk.matches ? 'desk' : tab.matches ? 'tab' : wide.matches ? 'wide' : big.matches ? 'big' : tiny.matches ? 'tiny' : short.matches ? 'short' : 'tall'
+const mark = () => document.documentElement.classList.toggle('tab', mode() === 'tab'); mark(); addEventListener('resize', mark)
+export const place = (el, name, { x, base, h }) => { const c = cuts[name], k = h / c.body.h; if (!el.src.endsWith(`/${name}.avif`)) el.src = `/public/shop/${name}.avif`; Object.assign(el.style, { width: `${c.box.w * k}px`, left: `${x - (c.body.l + c.body.w / 2 - c.box.l) * k}px`, top: `${base - (c.body.t + c.body.h - c.box.t) * k}px` }) }
+export const plate = (el, name, { horizon, width = innerWidth, x = 0 }) => { const c = cuts[name], k = width / c.w; if (!el.src.includes(`${name}.avif`)) el.src = `/public/shop/${name}.avif`; Object.assign(el.style, { width: `${width}px`, left: `${x}px`, top: `${horizon - c.horizon * k}px` }) }
+export const floor = (st, el, name, o) => { const b = el.parentElement, off = st.offsetTop, all = Math.max(document.body.offsetHeight, innerHeight), c = cuts[name], cw = document.documentElement.clientWidth, k = Math.max((o.width ?? cw) / c.w, (o.horizon + off) / c.horizon), width = k * c.w, end = o.horizon + off + (c.h - c.horizon) * k; Object.assign(b.style, { top: `${-off}px`, left: `${-st.offsetLeft}px`, width: `${document.documentElement.clientWidth}px`, height: `${all}px` }); plate(el, name, { horizon: o.horizon + off, width, x: (cw - width) / 2 }); el.style.maskImage = end < all - 1 ? 'linear-gradient(#000 calc(100% - 220px),#0000)' : 'none' }
+export const melt = (el, name, reach) => { const c = cuts[name], b = (c.body.t + c.body.h - c.box.t) / c.box.h * 100; el.style.maskImage = `linear-gradient(#000 ${b + 1}%,#0000 ${Math.min(100, b + reach)}%)` }
+// Each picture has the pack and its reflection. The box takes the size of the pack alone, and the reflection fades just under it.
+export const pic = (id, cam = 'packM', eager) => { const n = `${cam}-${id}`, { box: b, body: p } = cuts[n], end = (p.t + p.h - b.t) / b.h * 100, m = `linear-gradient(#000 ${end + .4}%,#0006 ${end + .6}%,#0000 ${end + (eager ? 7 : 3.4)}%)`; return `<span class="pk" style="aspect-ratio:${p.w}/${p.h}"><img src="/public/shop/${n}.avif" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} style="width:${b.w / p.w * 100}%;height:${b.h / p.h * 100}%;left:${(b.l - p.l) / p.w * 100}%;top:${(b.t - p.t) / p.h * 100}%;-webkit-mask-image:${m};mask-image:${m}"></span>` }
+export const drawn = (name, px) => px * cuts[name].body.h / cuts[name].px
+export const img = (cls, alt = '') => `<img class="${cls}" alt="${alt}">`
+export const live = async (fn) => { await document.fonts.ready; fn(); addEventListener('resize', fn); await Promise.all([...document.images].filter((i) => i.src && i.offsetParent && i.loading !== 'lazy').map((i) => i.decode().catch(() => console.error('image', i.src)))); await Promise.all(['700 17px Anybody', '500 15px "Instrument Sans"'].map((f) => document.fonts.load(f))); await document.fonts.ready; fn(); document.documentElement.dataset.ready = '' }
